@@ -495,6 +495,13 @@ if (housingProject) {
 const projects = projectOrder
   .map((title) => projectMap.get(title))
   .filter(Boolean)
+  .concat({
+    title: "Adaptive Topologies",
+    slug: "adaptive-topologies",
+    year: "2026",
+    thumbnail: "./thesis/ChatGPT%20Image%20Jun%2026,%202026,%2010_03_01%20PM.png",
+    href: "./thesis/index.html"
+  })
   .sort((a, b) => Number(b.year) - Number(a.year));
 
 const navHomeButton = document.getElementById("nav-home");
@@ -745,6 +752,10 @@ function closeOverlay() {
 function openProject(slug) {
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) return;
+  if (project.href) {
+    window.location.assign(project.href);
+    return;
+  }
   renderProjectModal(project);
   openOverlay(projectModal);
 }
@@ -919,7 +930,7 @@ function setupProjectWheel() {
     card.addEventListener("click", () => {
       if (swiped) return;
       if (index === selected) openProject(project.slug);
-      else select(index);
+      else select(position + Number(card.style.getPropertyValue("--offset")));
     });
     return card;
   });
@@ -932,11 +943,15 @@ function setupProjectWheel() {
   });
 
   window.addEventListener("scroll", () => {
-    if (gridOpen && window.scrollY < 2) gridOpen = false;
+    if (gridOpen && window.scrollY < 2) {
+      gridOpen = false;
+      archive.hidden = true;
+      document.getElementById("deal-projects").focus({ preventScroll: true });
+    }
   }, { passive: true });
 
   function moveTo(destination) {
-    target = Math.max(0, Math.min(count - 1, destination));
+    target = destination;
     if (reducedMotion.matches) {
       position = target;
       renderWheel();
@@ -957,17 +972,16 @@ function setupProjectWheel() {
 
   function select(index) {
     clearTimeout(snapTimer);
-    if (index >= count) displayGrid();
-    else moveTo(index);
+    moveTo(index);
   }
 
   function renderWheel() {
     const nearest = Math.round(position);
     const focusOnCover = track.contains(document.activeElement);
-    selected = nearest;
+    selected = ((nearest % count) + count) % count;
     cards.forEach((card, i) => {
       const half = count / 2;
-      const offset = (i - position + count + half) % count - half;
+      const offset = (((i - position + half) % count) + count) % count - half;
       const visible = Math.abs(offset) <= (narrow.matches ? 1 : Math.floor(count / 4));
       card.style.setProperty("--angle", (offset * 360 / count) + "deg");
       card.style.setProperty("--offset", offset);
@@ -983,6 +997,7 @@ function setupProjectWheel() {
     }
   }
 
+  document.getElementById("deal-projects").onclick = displayGrid;
   title.onclick = () => openProject(projects[selected].slug);
   gallery.addEventListener("keydown", event => {
     if (gridOpen) return;
@@ -1004,7 +1019,7 @@ function setupProjectWheel() {
     touchStart = null;
     if (Math.abs(dx) < 35 || Math.abs(dx) < Math.abs(dy)) return;
     swiped = true;
-    select(selected + (dx < 0 ? 1 : -1));
+    select(Math.round(target) + (dx < 0 ? 1 : -1));
     setTimeout(() => { swiped = false; }, 0);
   });
   window.addEventListener("wheel", event => {
@@ -1012,16 +1027,12 @@ function setupProjectWheel() {
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
     if (!delta) return;
     event.preventDefault();
-    if (delta > 0 && selected === count - 1 && target === count - 1) {
-      displayGrid();
-      return;
-    }
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
     moveTo(target + Math.max(-3, Math.min(3, delta * unit / 85)));
     clearTimeout(snapTimer);
     snapTimer = setTimeout(() => select(Math.round(target)), 85);
   }, { passive: false });
-  narrow.addEventListener("change", () => { if (!gridOpen) select(selected); });
+  narrow.addEventListener("change", () => { if (!gridOpen) select(Math.round(target)); });
   renderWheel();
   return { displayGrid, displayWheel };
 }
