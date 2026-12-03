@@ -761,7 +761,7 @@ function openProject(slug) {
 }
 
 function scrollToWorks() {
-  projectBrowser.displayGrid();
+  scrollToTop();
 }
 
 function scrollToTop() {
@@ -842,75 +842,77 @@ function setupProjectWheel() {
   let touchStart = null;
   let swiped = false;
 
-  const archive = document.getElementById("project-archive");
-  const gridTrack = archive.querySelector(".wheel-track");
   const filters = document.querySelector(".work-filters");
-  let gridOpen = false;
+  const arrows = document.querySelector(".category-arrows");
+  const groups = projects.map(project => {
+    if (project.type === "Competition Project") return "Competitions";
+    if (project.type === "Professional Work") return "Professional";
+    if (project.type?.includes("Research") || ["secondmatter", "adaptive-topologies"].includes(project.slug)) return "Research";
+    return "Academy";
+  });
+  let matches = [];
+  let originalPosition = 0;
+  let lastStep = -Infinity;
 
-  for (const name of ["All projects", "Competitions", "Professional", "Academy", "Research"]) {
+  function wrap(value) {
+    return ((value % count) + count) % count;
+  }
+
+  function goToCard(index) {
+    const distance = wrap(index - target + count / 2) - count / 2;
+    select(target + distance);
+  }
+
+  function clearCategory() {
+    if (!matches.length) return;
+    matches = [];
+    arrows.hidden = true;
+    filters.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", "false"));
+    cards.forEach(card => card.classList.remove("is-match", "is-frosted"));
+    goToCard(wrap(originalPosition));
+  }
+
+  function step(direction) {
+    if (!matches.length) return select(Math.round(target) + direction);
+    const current = matches.indexOf(wrap(Math.round(target)));
+    goToCard(matches[(current + direction + matches.length) % matches.length]);
+  }
+
+  for (const name of ["Competitions", "Professional", "Academy", "Research"]) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = name;
-    button.disabled = name !== "All projects";
-    button.setAttribute("aria-pressed", String(!button.disabled));
+    button.setAttribute("aria-pressed", "false");
     filters.append(button);
+    button.onclick = () => {
+      if (button.getAttribute("aria-pressed") === "true") return clearCategory();
+      if (!matches.length) originalPosition = Math.round(target);
+      matches = [];
+      groups.forEach((group, index) => {
+        const match = group === name;
+        if (match) matches.push(index);
+        cards[index].classList.toggle("is-match", match);
+        cards[index].classList.toggle("is-frosted", !match);
+      });
+      for (const item of filters.children) item.setAttribute("aria-pressed", String(item === button));
+      arrows.hidden = matches.length < 2;
+      goToCard(matches.includes(selected) ? selected : matches[0]);
+    };
   }
 
-  function displayGrid() {
-    if (gridOpen) {
-      archive.scrollIntoView({ behavior: "instant" });
-      return;
-    }
-    gridOpen = true;
-    clearTimeout(snapTimer);
-    const origins = cards.map(card => card.getBoundingClientRect());
-    const deck = origins[selected];
-    archive.hidden = false;
-    archive.scrollIntoView({ behavior: "instant" });
-    if (!reducedMotion.matches) dealCards(origins, deck);
-    filters.firstElementChild.focus({ preventScroll: true });
-  }
-
-  function dealCards(origins, deck) {
-    const deckX = deck.left + deck.width / 2;
-    const deckY = deck.top + deck.height / 2;
-    gridCards.forEach((card, index) => {
-      const image = card.firstElementChild;
-      const end = image.getBoundingClientRect();
-      const centerX = end.left + end.width / 2;
-      const centerY = end.top + end.height / 2;
-      const source = origins[index];
-      const visible = cards[index].getAttribute("aria-hidden") === "false";
-      const angle = parseFloat(cards[index].style.getPropertyValue("--angle"));
-      function pose(x, y, width, rotation) {
-        return "translate(" + (x - centerX) + "px," + (y - centerY) + "px) rotate(" + rotation + "deg) scale(" + width / end.width + ")";
-      }
-      const stacked = pose(deckX + index * .55, deckY + index * .32, deck.width * .85, (index % 5 - 2) * 1.5);
-      const start = visible ? pose(source.left + source.width / 2, source.top + source.height / 2,
-        cards[index].offsetWidth * Number(cards[index].style.getPropertyValue("--scale")), narrow.matches ? 0 : angle) : stacked;
-      const release = 300 + index * 48;
-      const duration = release + 420;
-      card.style.zIndex = count - index;
-      const flight = image.animate([
-        { transform: start, opacity: visible ? 1 : 0, offset: 0, easing: "ease-in-out" },
-        { transform: stacked, opacity: 1, offset: 260 / duration },
-        { transform: stacked, opacity: 1, offset: release / duration, easing: "cubic-bezier(.2,.75,.2,1)" },
-        { transform: "none", opacity: 1 }
-      ], { duration });
-      flight.onfinish = () => card.style.removeProperty("z-index");
-      card.lastElementChild.animate([{opacity: 0}, {opacity: 1}], {delay: release + 260, duration: 160, fill: "backwards"});
-    });
-  }
-
-  function displayWheel() {
-    gridOpen = false;
-    clearTimeout(snapTimer);
-    cancelAnimationFrame(frame);
-    frame = 0;
-    position = target = 0;
-    archive.hidden = true;
-    renderWheel();
-  }
+  arrows.firstElementChild.onclick = () => step(-1);
+  arrows.lastElementChild.onclick = () => step(1);
+  document.addEventListener("click", event => {
+    if (!swiped && !event.target.closest(".work-filters, .wheel-card, .wheel-selection, .overlay")) clearCategory();
+  });
+  document.addEventListener("keydown", event => {
+    if (!overlay.classList.contains("is-hidden")) return;
+    if (event.key === "Escape") clearCategory();
+    if (!matches.length && !gallery.contains(event.target)) return;
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  });
 
   const cards = projects.map((project, index) => {
     const card = document.createElement("button");
@@ -920,35 +922,15 @@ function setupProjectWheel() {
     const image = new Image();
     image.alt = "";
     image.src = project.thumbnail;
-    const caption = document.createElement("span");
-    caption.className = "wheel-card-caption";
-    const date = document.createElement("small");
-    date.textContent = project.year;
-    caption.append(project.title, date);
-    card.append(image, caption);
+    card.append(image);
     track.append(card);
     card.addEventListener("click", () => {
-      if (swiped) return;
+      if (swiped || (matches.length && !matches.includes(index))) return;
       if (index === selected) openProject(project.slug);
       else select(position + Number(card.style.getPropertyValue("--offset")));
     });
     return card;
   });
-
-  const gridCards = cards.map((card, index) => {
-    const tile = card.cloneNode(true);
-    tile.addEventListener("click", () => openProject(projects[index].slug));
-    gridTrack.append(tile);
-    return tile;
-  });
-
-  window.addEventListener("scroll", () => {
-    if (gridOpen && window.scrollY < 2) {
-      gridOpen = false;
-      archive.hidden = true;
-      document.getElementById("deal-projects").focus({ preventScroll: true });
-    }
-  }, { passive: true });
 
   function moveTo(destination) {
     target = destination;
@@ -978,7 +960,7 @@ function setupProjectWheel() {
   function renderWheel() {
     const nearest = Math.round(position);
     const focusOnCover = track.contains(document.activeElement);
-    selected = ((nearest % count) + count) % count;
+    selected = wrap(matches.length ? Math.round(target) : nearest);
     cards.forEach((card, i) => {
       const half = count / 2;
       const offset = (((i - position + half) % count) + count) % count - half;
@@ -986,7 +968,7 @@ function setupProjectWheel() {
       card.style.setProperty("--angle", (offset * 360 / count) + "deg");
       card.style.setProperty("--offset", offset);
       const prominence = Math.max(0, 1 - Math.abs(offset));
-      card.style.setProperty("--scale", 1 + prominence * (narrow.matches ? 0.16 : 0.52));
+      card.style.setProperty("--scale", (1 + prominence * (narrow.matches ? 0.16 : 0.52)) * (card.classList.contains("is-match") ? 1.12 : 1));
       card.setAttribute("aria-hidden", String(!visible));
       card.tabIndex = i === selected ? 0 : -1;
     });
@@ -997,44 +979,42 @@ function setupProjectWheel() {
     }
   }
 
-  document.getElementById("deal-projects").onclick = displayGrid;
   title.onclick = () => openProject(projects[selected].slug);
-  gallery.addEventListener("keydown", event => {
-    if (gridOpen) return;
-    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-    event.preventDefault();
-    select(Math.round(target) + (event.key === "ArrowRight" ? 1 : -1));
-    if (!gridOpen && track.contains(event.target)) cards[selected].focus({ preventScroll: true });
-  });
   track.addEventListener("pointerdown", event => {
-    if (gridOpen) return;
     swiped = false;
     touchStart = [event.clientX, event.clientY];
   });
   track.addEventListener("pointercancel", () => { touchStart = null; });
   track.addEventListener("pointerup", event => {
-    if (gridOpen || !touchStart) return;
+    if (!touchStart) return;
     const dx = event.clientX - touchStart[0];
     const dy = event.clientY - touchStart[1];
     touchStart = null;
     if (Math.abs(dx) < 35 || Math.abs(dx) < Math.abs(dy)) return;
     swiped = true;
-    select(Math.round(target) + (dx < 0 ? 1 : -1));
+    step(dx < 0 ? 1 : -1);
     setTimeout(() => { swiped = false; }, 0);
   });
   window.addEventListener("wheel", event => {
-    if (window.scrollY > 2 || gridOpen || event.ctrlKey || !overlay.classList.contains("is-hidden")) return;
+    if (event.ctrlKey || !overlay.classList.contains("is-hidden")) return;
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
     if (!delta) return;
     event.preventDefault();
+    if (matches.length) {
+      if (performance.now() - lastStep > 200) {
+        step(Math.sign(delta));
+        lastStep = performance.now();
+      }
+      return;
+    }
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
     moveTo(target + Math.max(-3, Math.min(3, delta * unit / 85)));
     clearTimeout(snapTimer);
     snapTimer = setTimeout(() => select(Math.round(target)), 85);
   }, { passive: false });
-  narrow.addEventListener("change", () => { if (!gridOpen) select(Math.round(target)); });
+  narrow.addEventListener("change", () => select(Math.round(target)));
   renderWheel();
-  return { displayGrid, displayWheel };
+  return { displayWheel() { clearCategory(); select(0); } };
 }
 
 const projectBrowser = setupProjectWheel();

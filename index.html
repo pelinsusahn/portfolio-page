@@ -36,21 +36,19 @@
     </header>
 
     <main class="wheel-home" id="home">
+      <nav class="work-filters" aria-label="Project categories"></nav>
       <section class="wheel-gallery" aria-label="Project wheel">
         <div class="wheel-track"></div>
         <div class="wheel-selection" aria-live="polite" aria-atomic="true">
           <span id="wheel-year"></span>
           <h2><button id="wheel-title" type="button"></button></h2>
+          <div class="category-arrows" hidden>
+            <button type="button" aria-label="Previous highlighted project">&larr;</button>
+            <button type="button" aria-label="Next highlighted project">&rarr;</button>
+          </div>
         </div>
       </section>
-      <button class="deck-arrow" id="deal-projects" type="button" aria-label="Show project grid" aria-controls="project-archive">
-        <span aria-hidden="true">&darr;</span>
-      </button>
     </main>
-    <section id="project-archive" class="show-grid" aria-label="Projects, newest first" hidden>
-      <nav class="work-filters" aria-label="Project categories"></nav>
-      <div class="wheel-track"></div>
-    </section>
 
     <div class="overlay is-hidden" id="overlay">
       <div class="overlay-backdrop" id="overlay-backdrop"></div>
