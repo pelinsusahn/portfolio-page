@@ -824,6 +824,9 @@ function setupProjectWheel() {
   const count = projects.length;
   let selected = 0;
   let position = 0;
+  let target = 0;
+  let frame = 0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let snapTimer;
   let touchStart = null;
   let swiped = false;
@@ -846,14 +849,36 @@ function setupProjectWheel() {
     return card;
   });
 
+  function moveTo(destination) {
+    target = destination;
+    if (reducedMotion.matches) {
+      position = target;
+      renderWheel();
+    } else if (!frame) {
+      let previous = performance.now();
+      function animate(now) {
+        const elapsed = Math.max(1, now - previous);
+        previous = now;
+        position += (target - position) * (1 - Math.exp(-elapsed / 42));
+        const settled = Math.abs(target - position) < 0.002;
+        if (settled) position = target;
+        renderWheel();
+        frame = settled ? 0 : requestAnimationFrame(animate);
+      }
+      frame = requestAnimationFrame(animate);
+    }
+  }
+
   function select(index) {
     clearTimeout(snapTimer);
-    position = index;
-    renderWheel();
+    const half = count / 2;
+    const distance = (((index - target + half) % count) + count) % count - half;
+    moveTo(target + distance);
   }
 
   function renderWheel() {
     const nearest = Math.round(position);
+    const focusOnCover = track.contains(document.activeElement);
     selected = ((nearest % count) + count) % count;
     cards.forEach((card, i) => {
       const half = Math.floor(count / 2);
@@ -861,23 +886,23 @@ function setupProjectWheel() {
       const visible = Math.abs(offset) <= (narrow.matches ? 1 : Math.floor(count / 4));
       card.style.setProperty("--angle", (offset * 360 / count) + "deg");
       card.style.setProperty("--offset", offset);
-      card.style.setProperty("--scale", i === selected && !narrow.matches ? 1.15 : 1);
+      const prominence = Math.max(0, 1 - Math.abs(offset));
+      card.style.setProperty("--scale", 1 + prominence * (narrow.matches ? 0.16 : 0.52));
       card.setAttribute("aria-hidden", String(!visible));
       card.tabIndex = i === selected ? 0 : -1;
     });
+    if (focusOnCover && document.activeElement !== cards[selected]) cards[selected].focus({ preventScroll: true });
     if (title.textContent !== projects[selected].title) {
       title.textContent = projects[selected].title;
       year.textContent = projects[selected].year;
     }
   }
 
-  document.getElementById("wheel-prev").onclick = () => select(selected - 1);
-  document.getElementById("wheel-next").onclick = () => select(selected + 1);
-  document.getElementById("wheel-open").onclick = () => openProject(projects[selected].slug);
+  title.onclick = () => openProject(projects[selected].slug);
   gallery.addEventListener("keydown", event => {
     if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
-    select(selected + (event.key === "ArrowRight" ? 1 : -1));
+    select(Math.round(target) + (event.key === "ArrowRight" ? 1 : -1));
     if (track.contains(event.target)) cards[selected].focus({ preventScroll: true });
   });
   track.addEventListener("pointerdown", event => {
@@ -901,13 +926,12 @@ function setupProjectWheel() {
     if (!delta) return;
     event.preventDefault();
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-    position += Math.max(-2, Math.min(2, delta * unit / 100));
-    renderWheel();
+    moveTo(target + Math.max(-3, Math.min(3, delta * unit / 85)));
     clearTimeout(snapTimer);
-    snapTimer = setTimeout(() => select(Math.round(position)), 140);
+    snapTimer = setTimeout(() => select(Math.round(target)), 85);
   }, { passive: false });
   narrow.addEventListener("change", () => select(selected));
-  select(0);
+  renderWheel();
 }
 
 setupProjectWheel();
