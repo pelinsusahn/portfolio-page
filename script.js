@@ -831,7 +831,8 @@ function setupProjectWheel() {
   let touchStart = null;
   let swiped = false;
 
-  const home = gallery.closest("main");
+  const archive = document.getElementById("project-archive");
+  const gridTrack = archive.querySelector(".wheel-track");
   const filters = document.querySelector(".work-filters");
   let gridOpen = false;
 
@@ -845,48 +846,58 @@ function setupProjectWheel() {
   }
 
   function displayGrid() {
-    if (gridOpen) return;
+    if (gridOpen) {
+      archive.scrollIntoView({ behavior: "instant" });
+      return;
+    }
     gridOpen = true;
-    cancelAnimationFrame(frame);
-    frame = 0;
     clearTimeout(snapTimer);
     const origins = cards.map(card => card.getBoundingClientRect());
-    home.classList.add("show-grid");
-    gallery.setAttribute("aria-label", "Projects, newest first");
-    filters.hidden = false;
-    cards.forEach(card => {
-      card.removeAttribute("aria-hidden");
-      card.tabIndex = 0;
-    });
-    window.scrollTo({ top: 0, behavior: "instant" });
-    if (!reducedMotion.matches) {
-      cards.forEach((card, i) => {
-        const end = card.getBoundingClientRect();
-        if (end.top > window.innerHeight) return;
-        const start = origins[i];
-        const dx = start.x + start.width / 2 - end.x - end.width / 2;
-        const dy = start.y + start.height / 2 - end.y - end.height / 2;
-        card.animate([
-          { transform: "translate(" + dx + "px," + dy + "px) scale(" + start.width / end.width + ")", opacity: 0.45 },
-          { transform: "none", opacity: 1 }
-        ], { duration: 480, easing: "cubic-bezier(.2,.75,.25,1)" });
-      });
-    }
+    const deck = origins[selected];
+    archive.hidden = false;
+    archive.scrollIntoView({ behavior: "instant" });
+    if (!reducedMotion.matches) dealCards(origins, deck);
     filters.firstElementChild.focus({ preventScroll: true });
+  }
+
+  function dealCards(origins, deck) {
+    const deckX = deck.left + deck.width / 2;
+    const deckY = deck.top + deck.height / 2;
+    gridCards.forEach((card, index) => {
+      const image = card.firstElementChild;
+      const end = image.getBoundingClientRect();
+      const centerX = end.left + end.width / 2;
+      const centerY = end.top + end.height / 2;
+      const source = origins[index];
+      const visible = cards[index].getAttribute("aria-hidden") === "false";
+      const angle = parseFloat(cards[index].style.getPropertyValue("--angle"));
+      function pose(x, y, width, rotation) {
+        return "translate(" + (x - centerX) + "px," + (y - centerY) + "px) rotate(" + rotation + "deg) scale(" + width / end.width + ")";
+      }
+      const stacked = pose(deckX + index * .55, deckY + index * .32, deck.width * .85, (index % 5 - 2) * 1.5);
+      const start = visible ? pose(source.left + source.width / 2, source.top + source.height / 2,
+        cards[index].offsetWidth * Number(cards[index].style.getPropertyValue("--scale")), narrow.matches ? 0 : angle) : stacked;
+      const release = 300 + index * 48;
+      const duration = release + 420;
+      card.style.zIndex = count - index;
+      const flight = image.animate([
+        { transform: start, opacity: visible ? 1 : 0, offset: 0, easing: "ease-in-out" },
+        { transform: stacked, opacity: 1, offset: 260 / duration },
+        { transform: stacked, opacity: 1, offset: release / duration, easing: "cubic-bezier(.2,.75,.2,1)" },
+        { transform: "none", opacity: 1 }
+      ], { duration });
+      flight.onfinish = () => card.style.removeProperty("z-index");
+      card.lastElementChild.animate([{opacity: 0}, {opacity: 1}], {delay: release + 260, duration: 160, fill: "backwards"});
+    });
   }
 
   function displayWheel() {
     gridOpen = false;
+    clearTimeout(snapTimer);
     cancelAnimationFrame(frame);
     frame = 0;
-    clearTimeout(snapTimer);
-    home.classList.remove("show-grid");
-    gallery.setAttribute("aria-label", "Project wheel");
-    filters.hidden = true;
-    cards.forEach(card => {
-      card.getAnimations().forEach(animation => animation.cancel());
-    });
     position = target = 0;
+    archive.hidden = true;
     renderWheel();
   }
 
@@ -907,11 +918,22 @@ function setupProjectWheel() {
     track.append(card);
     card.addEventListener("click", () => {
       if (swiped) return;
-      if (gridOpen || index === selected) openProject(project.slug);
+      if (index === selected) openProject(project.slug);
       else select(index);
     });
     return card;
   });
+
+  const gridCards = cards.map((card, index) => {
+    const tile = card.cloneNode(true);
+    tile.addEventListener("click", () => openProject(projects[index].slug));
+    gridTrack.append(tile);
+    return tile;
+  });
+
+  window.addEventListener("scroll", () => {
+    if (gridOpen && window.scrollY < 2) gridOpen = false;
+  }, { passive: true });
 
   function moveTo(destination) {
     target = Math.max(0, Math.min(count - 1, destination));
@@ -944,7 +966,8 @@ function setupProjectWheel() {
     const focusOnCover = track.contains(document.activeElement);
     selected = nearest;
     cards.forEach((card, i) => {
-      const offset = i - position;
+      const half = count / 2;
+      const offset = (i - position + count + half) % count - half;
       const visible = Math.abs(offset) <= (narrow.matches ? 1 : Math.floor(count / 4));
       card.style.setProperty("--angle", (offset * 360 / count) + "deg");
       card.style.setProperty("--offset", offset);
@@ -985,7 +1008,7 @@ function setupProjectWheel() {
     setTimeout(() => { swiped = false; }, 0);
   });
   window.addEventListener("wheel", event => {
-    if (gridOpen || event.ctrlKey || !overlay.classList.contains("is-hidden")) return;
+    if (window.scrollY > 2 || gridOpen || event.ctrlKey || !overlay.classList.contains("is-hidden")) return;
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
     if (!delta) return;
     event.preventDefault();
