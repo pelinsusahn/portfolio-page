@@ -496,13 +496,8 @@ const projects = projectOrder
   .map((title) => projectMap.get(title))
   .filter(Boolean);
 
-const rootStyle = document.documentElement.style;
-const storyScene = document.getElementById("story-scene");
-const heroBubble = document.getElementById("hero-bubble");
-const bubbleStage = document.querySelector(".hero-bubble-stage");
 const projectsGrid = document.getElementById("projects-grid");
 const projectsSection = document.getElementById("projects-section");
-const projectsGapCell = document.getElementById("projects-gap-cell");
 const navHomeButton = document.getElementById("nav-home");
 const navHomeLink = document.getElementById("nav-home-link");
 const navWorksButton = document.getElementById("nav-works");
@@ -692,11 +687,7 @@ function createProjectTile(project, index) {
 }
 
 function renderProjectsGrid() {
-  const gap = projectsGapCell;
   projectsGrid.innerHTML = "";
-  if (gap) {
-    projectsGrid.appendChild(gap);
-  }
 
   projects.forEach((project, index) => {
     projectsGrid.appendChild(createProjectTile(project, index));
@@ -846,28 +837,6 @@ navCvLink.addEventListener("click", (event) => {
   openOverlay(cvPanel);
 });
 
-if (heroBubble && bubbleStage) {
-  heroBubble.addEventListener("pointermove", (event) => {
-    const bounds = heroBubble.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-
-    bubbleStage.style.setProperty("--bubble-shift-x", `${x * 22}px`);
-    bubbleStage.style.setProperty("--bubble-shift-y", `${y * 18}px`);
-    heroBubble.style.setProperty("--bubble-light-x", `${x * 28}px`);
-    heroBubble.style.setProperty("--bubble-light-y", `${y * 22}px`);
-    heroBubble.style.setProperty("--bubble-pointer-rotate", `${x * 7}deg`);
-  });
-
-  heroBubble.addEventListener("pointerleave", () => {
-    bubbleStage.style.setProperty("--bubble-shift-x", "0px");
-    bubbleStage.style.setProperty("--bubble-shift-y", "0px");
-    heroBubble.style.setProperty("--bubble-light-x", "0px");
-    heroBubble.style.setProperty("--bubble-light-y", "0px");
-    heroBubble.style.setProperty("--bubble-pointer-rotate", "0deg");
-  });
-}
-
 const projectObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -897,122 +866,82 @@ window.addEventListener("hashchange", () => {
   handlePortfolioRoute(window.location.hash);
 });
 
-let sceneTicking = false;
-let targetSceneProgress = 0;
-let currentSceneProgress = 0;
-let rafId = 0;
+function setupProjectWheel() {
+  const gallery = document.querySelector(".wheel-gallery");
+  const track = gallery.querySelector(".wheel-track");
+  const title = document.getElementById("wheel-title");
+  const year = document.getElementById("wheel-year");
+  const narrow = window.matchMedia("(max-width: 650px)");
+  const count = projects.length;
+  let selected = 0;
+  let touchStart = null;
+  let swiped = false;
 
-function readSceneProgress() {
-  const rect = storyScene.getBoundingClientRect();
-  const scrollable = Math.max(rect.height - window.innerHeight, 1);
-  return clamp(-rect.top / scrollable, 0, 1);
-}
+  const cards = projects.map((project, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "wheel-card";
+    card.setAttribute("aria-label", project.title);
+    const image = new Image();
+    image.alt = "";
+    image.src = project.thumbnail;
+    card.append(image);
+    track.append(card);
+    card.addEventListener("click", () => {
+      if (swiped) return;
+      if (index === selected) openProject(project.slug);
+      else select(index);
+    });
+    return card;
+  });
 
-function getBubbleTarget() {
-  if (!projectsGapCell || !heroBubble) {
-    return { x: 0, y: 140, scale: 0.31 };
+  function select(index) {
+    selected = (index + count) % count;
+    cards.forEach((card, i) => {
+      const half = Math.floor(count / 2);
+      const offset = (i - selected + count + half) % count - half;
+      const visible = Math.abs(offset) <= (narrow.matches ? 1 : Math.floor(count / 4));
+      card.style.setProperty("--angle", (offset * 360 / count) + "deg");
+      card.style.setProperty("--offset", offset);
+      card.style.setProperty("--scale", offset === 0 && !narrow.matches ? 1.15 : 1);
+      card.setAttribute("aria-hidden", String(!visible));
+      card.tabIndex = offset === 0 ? 0 : -1;
+    });
+    title.textContent = projects[selected].title;
+    year.textContent = projects[selected].year;
   }
 
-  const gapRect = projectsGapCell.getBoundingClientRect();
-  const bubbleBaseSize = heroBubble.offsetWidth || 360;
-  const targetX = gapRect.left + gapRect.width / 2 - window.innerWidth / 2;
-  const targetY = gapRect.top + gapRect.height / 2 - window.innerHeight / 2;
-  const targetSize = Math.min(gapRect.width, gapRect.height) * 0.92;
-  const targetScale = clamp(targetSize / bubbleBaseSize, 0.24, 0.42);
-
-  return {
-    x: targetX,
-    y: targetY,
-    scale: targetScale,
-  };
+  document.getElementById("wheel-prev").onclick = () => select(selected - 1);
+  document.getElementById("wheel-next").onclick = () => select(selected + 1);
+  document.getElementById("wheel-open").onclick = () => openProject(projects[selected].slug);
+  gallery.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    select(selected + (event.key === "ArrowRight" ? 1 : -1));
+    if (track.contains(event.target)) cards[selected].focus({ preventScroll: true });
+  });
+  track.addEventListener("pointerdown", event => {
+    swiped = false;
+    touchStart = [event.clientX, event.clientY];
+  });
+  track.addEventListener("pointercancel", () => { touchStart = null; });
+  track.addEventListener("pointerup", event => {
+    if (!touchStart) return;
+    const dx = event.clientX - touchStart[0];
+    const dy = event.clientY - touchStart[1];
+    touchStart = null;
+    if (Math.abs(dx) < 35 || Math.abs(dx) < Math.abs(dy)) return;
+    swiped = true;
+    select(selected + (dx < 0 ? 1 : -1));
+    setTimeout(() => { swiped = false; }, 0);
+  });
+  narrow.addEventListener("change", () => select(selected));
+  select(0);
 }
 
-function renderSceneProgress(progress) {
-  const textExit = easeInOut(segmentProgress(progress, 0.04, 0.7));
-  const bubbleSettle = easeInOut(segmentProgress(progress, 0.06, 0.86));
-  const bubbleFollow = easeInOut(segmentProgress(progress, 0.86, 1));
-  const target = getBubbleTarget();
-
-  const baseScale = lerp(1, 0.34, bubbleSettle);
-  const baseY = lerp(0, 30, bubbleSettle);
-  const bubbleScale = lerp(baseScale, target.scale, bubbleFollow);
-  const bubbleX = lerp(0, target.x, bubbleFollow);
-  const bubbleY = lerp(baseY, target.y, bubbleFollow);
-  const bubbleRotate = lerp(0, -3, bubbleSettle);
-  const bubbleShadow = lerp(1, 1.08, bubbleSettle);
-
-  storyScene.style.setProperty("--hero-fade", textExit.toFixed(3));
-  storyScene.style.setProperty("--hero-shift-y", `${textExit * 86}px`);
-  storyScene.style.setProperty("--hero-role-shift", `${textExit * -180}px`);
-  storyScene.style.setProperty("--hero-name-shift", `${textExit * -300}px`);
-  storyScene.style.setProperty("--hero-aside-shift", `${textExit * -220}px`);
-  rootStyle.setProperty("--story-bubble-x", `${bubbleX.toFixed(2)}px`);
-  rootStyle.setProperty("--story-bubble-scale", bubbleScale.toFixed(3));
-  rootStyle.setProperty("--story-bubble-y", `${bubbleY.toFixed(2)}px`);
-  rootStyle.setProperty("--story-bubble-rotate", `${bubbleRotate}deg`);
-  rootStyle.setProperty("--story-bubble-shadow", bubbleShadow.toFixed(3));
-  rootStyle.setProperty("--story-bubble-opacity", "1");
-}
-
-function tickSceneProgress() {
-  currentSceneProgress = lerp(currentSceneProgress, targetSceneProgress, 0.14);
-  if (Math.abs(targetSceneProgress - currentSceneProgress) < 0.0015) {
-    currentSceneProgress = targetSceneProgress;
-  }
-
-  renderSceneProgress(currentSceneProgress);
-
-  if (Math.abs(targetSceneProgress - currentSceneProgress) >= 0.0015) {
-    rafId = window.requestAnimationFrame(tickSceneProgress);
-  } else {
-    rafId = 0;
-    sceneTicking = false;
-  }
-}
-
-function requestSceneUpdate() {
-  targetSceneProgress = readSceneProgress();
-  if (sceneTicking) return;
-  sceneTicking = true;
-  if (rafId) {
-    window.cancelAnimationFrame(rafId);
-  }
-  rafId = window.requestAnimationFrame(tickSceneProgress);
-}
-
-window.addEventListener("scroll", requestSceneUpdate, { passive: true });
-window.addEventListener("resize", requestSceneUpdate);
-
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
-}
-
-function resetOpeningState() {
-  const route = window.location.hash.replace(/^#/, "");
-  const shouldResetScroll = !route || route === "home";
-
-  if (shouldResetScroll) {
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-  }
-
-  targetSceneProgress = 0;
-  currentSceneProgress = 0;
-  renderSceneProgress(0);
-}
-
-resetOpeningState();
-window.addEventListener("load", () => {
-  window.setTimeout(resetOpeningState, 0);
-  window.setTimeout(resetOpeningState, 60);
-  window.setTimeout(() => handlePortfolioRoute(window.location.hash), 120);
-});
-window.addEventListener("pageshow", resetOpeningState);
-
+setupProjectWheel();
 renderProjectsGrid();
 document.querySelectorAll(".project-tile").forEach((item) => {
   projectObserver.observe(item);
 });
-resetOpeningState();
 handlePortfolioRoute(window.location.hash);

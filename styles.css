@@ -1673,3 +1673,29 @@ img {
     white-space: normal;
   }
 }
+
+.wheel-home { padding: 100px 0 28px; background: var(--paper); }
+.wheel-intro { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding: 0 5vw; }
+.wheel-intro p { margin: 0 0 6px; }
+.wheel-intro h1 { margin: 0; font-size: clamp(32px, 4.5vw, 72px); font-weight: 500; letter-spacing: -.065em; line-height: 1; }
+.wheel-intro a { padding-block: 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.wheel-gallery { --radius: min(42vw, 55vh, 540px); position: relative; margin-top: 24px; height: calc(var(--radius) + 80px); overflow: hidden; }
+.wheel-track { position: absolute; inset: 0; touch-action: pan-y; }
+.wheel-card { position: absolute; top: calc(var(--radius) * .21); left: 50%; width: calc(var(--radius) * .225); aspect-ratio: 4/5; border: 0; padding: 0; background: #eee; cursor: pointer; overflow: hidden; border-radius: 3px; transform: translate(-50%, -50%) translateY(var(--radius)) rotate(var(--angle)) translateY(calc(-1 * var(--radius))) scale(var(--scale)); transition: transform .45s ease, opacity .25s; }
+.wheel-card img { width: 100%; height: 100%; object-fit: cover; }
+.wheel-card[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+.wheel-selection { position: absolute; top: calc(var(--radius) * .45); left: 50%; width: 50%; transform: translateX(-50%); text-align: center; }
+.wheel-selection h2 { margin: 5px 0 12px; font-size: clamp(23px, 3vw, 48px); font-weight: 500; letter-spacing: -.055em; line-height: 1.1; }
+.wheel-controls { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.wheel-controls button { border: 1px solid var(--line); background: white; border-radius: 999px; min-width: 44px; min-height: 44px; padding-inline: 12px; cursor: pointer; color: var(--text); }
+.wheel-controls button:hover { border-color: currentColor; }
+.projects-section { margin-top: 0; padding-top: 72px; }
+@media (max-width: 650px) {
+  .wheel-home { padding-top: 96px; }
+  .wheel-gallery { --cover: min(62vw, 280px); margin-top: 32px; height: calc(var(--cover) * 1.25 + 170px); }
+  .wheel-card { top: 8px; width: var(--cover); transform: translateX(-50%) translateX(calc(var(--offset) * (var(--cover) + 16px))) scale(var(--scale)); }
+  .wheel-selection { top: calc(var(--cover) * 1.25 + 20px); width: 90%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel-card { transition: none; }
+}

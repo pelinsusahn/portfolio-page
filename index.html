@@ -20,34 +20,6 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <svg class="bubble-defs" aria-hidden="true" focusable="false" width="0" height="0">
-      <defs>
-        <filter id="bubble-distort" x="-28%" y="-28%" width="156%" height="156%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.012 0.018"
-            numOctaves="2"
-            seed="8"
-            result="noise"
-          >
-            <animate
-              attributeName="baseFrequency"
-              dur="3.2s"
-              repeatCount="indefinite"
-              values="0.012 0.018;0.02 0.014;0.013 0.022;0.012 0.018"
-            />
-          </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="B">
-            <animate
-              attributeName="scale"
-              dur="2.4s"
-              repeatCount="indefinite"
-              values="12;26;16;30;12"
-            />
-          </feDisplacementMap>
-        </filter>
-      </defs>
-    </svg>
 
     <header class="top-header">
       <button class="top-mark" id="nav-home" type="button" aria-label="Back to top">
@@ -63,34 +35,22 @@
       </nav>
     </header>
 
-    <div class="hero-bubble-stage" id="hero-bubble-stage">
-      <div class="hero-bubble" id="hero-bubble" aria-hidden="true">
-        <div class="bubble-crease bubble-crease-a"></div>
-        <div class="bubble-crease bubble-crease-b"></div>
-      </div>
-    </div>
-
-    <main class="story-scene" id="story-scene">
-      <div class="story-guides" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-
-      <div class="story-sticky">
-        <div class="hero-stack">
-          <p class="hero-role">Architect</p>
-          <h1 class="hero-name">Pelinsu Sahin</h1>
-        </div>
-
-        <aside class="hero-aside">
-          <p>I design systems, spaces, materials, and the occasional weird thing.</p>
-          <div class="hero-scroll-cue" aria-hidden="true">
-            <span class="hero-scroll-arrow"></span>
+    <main class="wheel-home" id="home">
+      <header class="wheel-intro">
+        <div><p class="meta-line">Architect</p><h1>Pelinsu Sahin</h1></div>
+        <a href="#projects-section">All projects ↗</a>
+      </header>
+      <section class="wheel-gallery" aria-label="Project wheel">
+        <div class="wheel-track"></div>
+        <div class="wheel-selection">
+          <div aria-live="polite" aria-atomic="true"><span class="meta-line" id="wheel-year"></span><h2 id="wheel-title"></h2></div>
+          <div class="wheel-controls">
+            <button type="button" id="wheel-prev" aria-label="Previous project">←</button>
+            <button type="button" id="wheel-open">View project ↗</button>
+            <button type="button" id="wheel-next" aria-label="Next project">→</button>
           </div>
-        </aside>
-      </div>
+        </div>
+      </section>
     </main>
 
     <a class="thesis-entry" href="./thesis/" aria-label="Open thesis page">
@@ -102,7 +62,6 @@
       <div class="projects-grid-shell">
         <section class="projects-grid" id="projects-grid" aria-label="Projects">
           <h2 class="sr-only">Selected works</h2>
-          <div class="projects-gap-cell" id="projects-gap-cell" aria-hidden="true"></div>
         </section>
       </div>
     </section>
