@@ -496,8 +496,6 @@ const projects = projectOrder
   .map((title) => projectMap.get(title))
   .filter(Boolean);
 
-const projectsGrid = document.getElementById("projects-grid");
-const projectsSection = document.getElementById("projects-section");
 const navHomeButton = document.getElementById("nav-home");
 const navHomeLink = document.getElementById("nav-home-link");
 const navWorksButton = document.getElementById("nav-works");
@@ -658,42 +656,6 @@ function renderSecondMatterProject(project, heroMedia, media, introLine) {
   `;
 }
 
-function createProjectTile(project, index) {
-  const item = document.createElement("button");
-  item.type = "button";
-  item.className = "project-tile";
-  item.dataset.index = String(index);
-  item.setAttribute("aria-label", project.title);
-
-  const thumbMarkup = project.thumbnail
-    ? `<div class="project-thumb"><img src="${project.thumbnail}" alt="${project.title} thumbnail" /></div>`
-    : `<div class="project-thumb project-thumb--placeholder" style="${placeholderVars(index)}"></div>`;
-
-  item.innerHTML = `
-    ${thumbMarkup}
-    <span class="sr-only">${project.title}</span>
-  `;
-
-  const image = item.querySelector("img");
-  if (image) {
-    image.addEventListener("error", () => {
-      item.querySelector(".project-thumb").outerHTML =
-        `<div class="project-thumb project-thumb--placeholder" style="${placeholderVars(index)}"></div>`;
-    });
-  }
-
-  item.addEventListener("click", () => openProject(project.slug));
-  return item;
-}
-
-function renderProjectsGrid() {
-  projectsGrid.innerHTML = "";
-
-  projects.forEach((project, index) => {
-    projectsGrid.appendChild(createProjectTile(project, index));
-  });
-}
-
 function renderProjectModal(project) {
   modalTitlebar.textContent = `${project.title} / ${project.year}`;
   const projectIndex = projects.findIndex((entry) => entry.slug === project.slug);
@@ -787,8 +749,9 @@ function openProject(slug) {
 }
 
 function scrollToWorks() {
-  const target = projectsSection.getBoundingClientRect().top + window.scrollY - 40;
-  window.scrollTo({ top: target, behavior: "smooth" });
+  const current = document.querySelector('.wheel-card[tabindex="0"]');
+  if (current) current.focus({ preventScroll: true });
+  scrollToTop();
 }
 
 function scrollToTop() {
@@ -837,20 +800,6 @@ navCvLink.addEventListener("click", (event) => {
   openOverlay(cvPanel);
 });
 
-const projectObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-      }
-    });
-  },
-  {
-    threshold: 0.18,
-    rootMargin: "0px 0px -8% 0px",
-  }
-);
-
 overlayBackdrop.addEventListener("click", closeOverlay);
 document.querySelectorAll("[data-close-overlay]").forEach((button) => {
   button.addEventListener("click", closeOverlay);
@@ -874,6 +823,8 @@ function setupProjectWheel() {
   const narrow = window.matchMedia("(max-width: 650px)");
   const count = projects.length;
   let selected = 0;
+  let position = 0;
+  let snapTimer;
   let touchStart = null;
   let swiped = false;
 
@@ -896,19 +847,28 @@ function setupProjectWheel() {
   });
 
   function select(index) {
-    selected = (index + count) % count;
+    clearTimeout(snapTimer);
+    position = index;
+    renderWheel();
+  }
+
+  function renderWheel() {
+    const nearest = Math.round(position);
+    selected = ((nearest % count) + count) % count;
     cards.forEach((card, i) => {
       const half = Math.floor(count / 2);
-      const offset = (i - selected + count + half) % count - half;
+      const offset = (((i - position + half) % count) + count) % count - half;
       const visible = Math.abs(offset) <= (narrow.matches ? 1 : Math.floor(count / 4));
       card.style.setProperty("--angle", (offset * 360 / count) + "deg");
       card.style.setProperty("--offset", offset);
-      card.style.setProperty("--scale", offset === 0 && !narrow.matches ? 1.15 : 1);
+      card.style.setProperty("--scale", i === selected && !narrow.matches ? 1.15 : 1);
       card.setAttribute("aria-hidden", String(!visible));
-      card.tabIndex = offset === 0 ? 0 : -1;
+      card.tabIndex = i === selected ? 0 : -1;
     });
-    title.textContent = projects[selected].title;
-    year.textContent = projects[selected].year;
+    if (title.textContent !== projects[selected].title) {
+      title.textContent = projects[selected].title;
+      year.textContent = projects[selected].year;
+    }
   }
 
   document.getElementById("wheel-prev").onclick = () => select(selected - 1);
@@ -935,13 +895,20 @@ function setupProjectWheel() {
     select(selected + (dx < 0 ? 1 : -1));
     setTimeout(() => { swiped = false; }, 0);
   });
+  window.addEventListener("wheel", event => {
+    if (event.ctrlKey || !overlay.classList.contains("is-hidden")) return;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (!delta) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+    position += Math.max(-2, Math.min(2, delta * unit / 100));
+    renderWheel();
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(() => select(Math.round(position)), 140);
+  }, { passive: false });
   narrow.addEventListener("change", () => select(selected));
   select(0);
 }
 
 setupProjectWheel();
-renderProjectsGrid();
-document.querySelectorAll(".project-tile").forEach((item) => {
-  projectObserver.observe(item);
-});
 handlePortfolioRoute(window.location.hash);
