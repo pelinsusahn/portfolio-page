@@ -1741,7 +1741,7 @@ img {
   .wheel-card {
     top: calc(var(--cover) * .27);
     width: var(--cover);
-    transform: translateX(-50%) translateX(calc(var(--offset) * (var(--cover) * 1.24 + 22px))) scale(var(--scale));
+    transform: translateX(-50%) translateX(calc(var(--offset) * (var(--cover) * 1.22 + 18px))) scale(var(--scale));
   }
   .wheel-selection { top: calc(var(--cover) * 1.55 + 12px); width: 90%; }
 }
