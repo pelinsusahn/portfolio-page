@@ -964,11 +964,12 @@ function setupProjectWheel() {
     cards.forEach((card, i) => {
       const half = count / 2;
       const offset = (((i - position + half) % count) + count) % count - half;
-      const visible = Math.abs(offset) <= (narrow.matches ? 1 : Math.floor(count / 4));
-      card.style.setProperty("--angle", (offset * 360 / count) + "deg");
+      const visible = Math.abs(offset) <= (narrow.matches ? 1 : 4);
+      card.style.setProperty("--angle", (offset * 28) + "deg");
       card.style.setProperty("--offset", offset);
+      card.style.zIndex = String(100 - Math.round(Math.abs(offset) * 8));
       const prominence = Math.max(0, 1 - Math.abs(offset));
-      card.style.setProperty("--scale", (1 + prominence * (narrow.matches ? 0.16 : 0.52)) * (card.classList.contains("is-match") ? 1.12 : 1));
+      card.style.setProperty("--scale", (1 + prominence * (narrow.matches ? 0.25 : 0.68)) * (card.classList.contains("is-match") ? 1.12 : 1));
       card.setAttribute("aria-hidden", String(!visible));
       card.tabIndex = i === selected ? 0 : -1;
     });

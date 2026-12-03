@@ -1687,10 +1687,10 @@ img {
   height: calc(var(--radius) * 1.24);
   overflow: hidden;
 }
-.wheel-track { position: absolute; inset: 0; touch-action: pan-y; }
+.wheel-track { position: absolute; inset: 0; isolation: isolate; touch-action: pan-y; }
 .wheel-card {
   position: absolute;
-  top: calc(var(--radius) * .26);
+  top: calc(var(--radius) * .32);
   left: 50%;
   width: calc(var(--radius) * .215);
   aspect-ratio: 4/5;
@@ -1711,7 +1711,7 @@ img {
 .wheel-card[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
 .wheel-selection {
   position: absolute;
-  top: calc(var(--radius) * .57);
+  top: calc(var(--radius) * .69);
   left: 50%;
   width: min(calc(var(--radius) * 1.08), 560px);
   transform: translateX(-50%);
@@ -1737,11 +1737,11 @@ img {
   overflow-wrap: anywhere;
 }
 @media (max-width: 650px) {
-  .wheel-gallery { --cover: min(62vw, 280px); height: calc(var(--cover) * 1.55 + 136px); }
+  .wheel-gallery { --cover: min(62vw, 280px); height: calc(var(--cover) * 1.78 + 136px); }
   .wheel-card {
-    top: calc(var(--cover) * .14);
+    top: calc(var(--cover) * .27);
     width: var(--cover);
-    transform: translateX(-50%) translateX(calc(var(--offset) * (var(--cover) + 26px))) scale(var(--scale));
+    transform: translateX(-50%) translateX(calc(var(--offset) * (var(--cover) * 1.24 + 22px))) scale(var(--scale));
   }
   .wheel-selection { top: calc(var(--cover) * 1.55 + 12px); width: 90%; }
 }
@@ -1765,6 +1765,6 @@ img {
 @media (max-width: 650px) {
   .wheel-gallery { --cover: min(65vw, 300px); }
   .wheel-card { width: var(--cover); }
-  .wheel-selection { top: calc(var(--cover) * 1.58 + 12px); }
+  .wheel-selection { top: calc(var(--cover) * 1.78 + 14px); }
 }
 @media (prefers-reduced-motion: reduce) { .wheel-card { transition: none; } }
