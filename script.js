@@ -965,7 +965,9 @@ function setupProjectWheel() {
       const half = count / 2;
       const offset = (((i - position + half) % count) + count) % count - half;
       const visible = Math.abs(offset) <= (narrow.matches ? 1 : 4);
-      card.style.setProperty("--angle", (offset * 21) + "deg");
+      const outerSteps = Math.max(0, Math.abs(offset) - 1);
+      const angle = offset * 21 - Math.sign(offset) * outerSteps * 4;
+      card.style.setProperty("--angle", angle + "deg");
       card.style.setProperty("--offset", offset);
       card.style.zIndex = String(100 - Math.round(Math.abs(offset) * 8));
       const prominence = Math.max(0, 1 - Math.abs(offset));

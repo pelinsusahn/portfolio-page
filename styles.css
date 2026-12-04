@@ -1747,17 +1747,21 @@ img {
 }
 
 
-.portfolio-name {
+.portfolio-identity {
   position: absolute;
   z-index: 2;
   top: var(--corner-top, 94px);
   left: clamp(12px, 2vw, 36px);
-  margin: 0;
-  font-size: clamp(42px, 5vw, 88px);
-  line-height: .88;
-  letter-spacing: -.075em;
+  text-align: left;
 }
-.portfolio-name span { display: block; padding-left: .65em; }
+.portfolio-name {
+  margin: 0;
+  font-size: clamp(39px, 4.8vw, 84px);
+  line-height: .92;
+  letter-spacing: -.015em;
+}
+.portfolio-name span { display: block; }
+.portfolio-location { margin: 12px 0 0; width: fit-content; max-width: 100%; transform-origin: left center; }
 .wheel-home { position: relative; grid-template-columns: clamp(112px, 11vw, 180px) minmax(0, 1fr); align-items: center; }
 .work-filters { align-self: end; padding-bottom: clamp(0px, 2vh, 24px); display: grid; gap: 4px; justify-items: start; padding-left: clamp(12px, 2vw, 36px); }
 .work-filters button, .category-arrows button { border: 0; color: inherit; background: transparent; font: inherit; cursor: pointer; }
@@ -1789,17 +1793,19 @@ img {
   justify-items: center;
   gap: 4px;
   padding: 4px;
-  font-size: 13px;
+}
+.portfolio-location, .work-filters button, .newsletter-tab {
+  font: 400 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .newsletter-tab img { width: clamp(60px, 5.8vw, 90px); height: auto; }
 .newsletter-tab:hover span, .newsletter-tab:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
 @keyframes newsletter-pulse { 50% { transform: scale(1.035); } }
 @media (prefers-reduced-motion: no-preference) {
-  .newsletter-tab img { animation: newsletter-pulse 3.2s ease-in-out infinite; }
+  .portfolio-location, .newsletter-tab img { animation: newsletter-pulse 3.2s ease-in-out infinite; }
 }
 @media (max-width: 700px) {
   .wheel-home { grid-template-columns: minmax(0, 1fr) auto; padding-top: 120px; align-content: start; row-gap: 14px; }
-  .portfolio-name { position: static; grid-area: 1 / 1; margin-left: 16px; }
+  .portfolio-identity { position: static; grid-area: 1 / 1; margin-left: 16px; }
   .newsletter-tab { position: static; grid-area: 1 / 2; margin-right: 12px; }
   .newsletter-tab img { width: 48px; }
   .work-filters { grid-area: 2 / 1 / 3 / -1; }
