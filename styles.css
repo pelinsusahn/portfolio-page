@@ -1910,3 +1910,24 @@ img {
   .book-spread { font-size: min(12px, 2.75cqw); line-height: 1.2; }
   .book-spread > .matter-copy { padding: 4% 7%; }
 }
+
+.sun-cover {
+  display: grid;
+  align-content: center;
+  width: min(100%, 82svh);
+  aspect-ratio: 1;
+  margin: auto;
+  container-type: inline-size;
+}
+.sun-cover h2 { margin: 0 6% 3%; font: 400 5cqw/1.1 Georgia, serif; letter-spacing: -.035em; }
+.sun-cover img { width: 100%; height: auto; }
+.sun-cover p { margin: 2% 6% 0; font-size: max(11px, 2cqw); }
+.sun-views > img { padding: 4%; }
+.sun-book .book-spread:last-child p { margin: 1em 0 0; }
+
+.sun-book .book-spread:last-child img { max-height: 35cqw; object-fit: contain; }
+@container (max-width: 900px) {
+  .sun-book .book-spread:last-child img { max-height: 73cqw; }
+  .sun-book .book-spread > div { padding: 4% 7%; }
+  .sun-book .book-spread { font-size: min(14px, 2.5cqw); }
+}

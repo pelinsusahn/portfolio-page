@@ -1,7 +1,7 @@
 const seedProjectRows = [
   ["TerraFlux", "TerraFlux.jpg", "2025", "Generative World", "Systems"],
   ["SecondMatter", "second matter/booklet/cover.jpg", "2026", "Material System", "Matter"],
-  ["One Sun", "one sun.jpg", "2025", "Competition Project", "Worlds"],
+  ["One Sun", "one sun.jpg", "2026", "Competition Project", "Worlds"],
   ["Waiting for Migration", "Waiting for Migration.jpg", "2025", "Competition Project", "Worlds"],
   ["922-Fabricated Surface", "922-Fabricated Surface.jpg", "2024", "Visual Study", "Images"],
   ["After Everyone Left", "After Everyone Left.jpg", "2025", "Competition Project", "Worlds"],
@@ -462,10 +462,19 @@ const projectMap = new Map(
   })
 );
 
+projectMap.set("Adaptive Topologies", {
+    title: "Adaptive Topologies",
+    slug: "adaptive-topologies",
+    year: "2026",
+    thumbnail: "./thesis/ChatGPT%20Image%20Jun%2026,%202026,%2010_03_01%20PM.png",
+    href: "./thesis/index.html"
+  });
+
 const projectOrder = [
   "SecondMatter",
-  "TerraFlux",
+  "Adaptive Topologies",
   "One Sun",
+  "TerraFlux",
   "Waiting for Migration",
   "922-Fabricated Surface",
   "After Everyone Left",
@@ -495,13 +504,6 @@ if (housingProject) {
 const projects = projectOrder
   .map((title) => projectMap.get(title))
   .filter(Boolean)
-  .concat({
-    title: "Adaptive Topologies",
-    slug: "adaptive-topologies",
-    year: "2026",
-    thumbnail: "./thesis/ChatGPT%20Image%20Jun%2026,%202026,%2010_03_01%20PM.png",
-    href: "./thesis/index.html"
-  })
   .sort((a, b) => Number(b.year) - Number(a.year));
 
 const navHomeButton = document.getElementById("nav-home");
@@ -677,10 +679,57 @@ function renderSecondMatterProject() {
   `;
 }
 
+function renderOneSunProject() {
+  modalContent.innerHTML = `
+    <article class="project-book sun-book">
+      <header class="sun-cover">
+        <h2>A Room With One Sun</h2>
+        <img src="./projects/one%20sun/booklet/cover.jpg" alt="The pavilion in front of the Estonian Museum of Architecture at sunset">
+        <p>Rotermann Quarter, Tallinn &middot; 2026</p>
+      </header>
+      <section class="book-spread">
+        <div>
+          <h3>A Room With One Sun</h3>
+          <p>In October in Tallinn, daylight lasts around nine hours and shortens each day. The sun remains low, moving in a shallow arc before setting prior to the end of the working day. Along the pedestrian route between the harbour and the Old Town thousands of people pass through a cold, wind-exposed environment. Opportunities to access warmth along this path are almost entirely commercial. Cafés, restaurants, and interior spaces offer comfort, but only through consumption. In this condition, warmth becomes transactional.</p>
+          <p>A Room With One Sun proposes an alternative: a space where environmental comfort is freely available, without exchange.</p>
+          <p>The project is a 4 × 4 × 4 metre cubic pavilion positioned within the Rotermann Quarter. Its exterior is clad in charred timber using the shou sugi ban technique, providing durability without additional finishes. The surface is matte black, while the structural timber frame remains exposed and unpolished. From the outside, the pavilion is intentionally quiet and non-expressive, aligning with the industrial character of the site rather than presenting itself as an object of attention.</p>
+          <p>A single vertical aperture is placed on the south-west façade, aligned with the surrounding urban grid and the Estonian Museum of Architecture. This opening is precisely calibrated to capture the October sun at its maximum altitude of approximately eighteen degrees above the horizon. Light enters through this narrow slot and is transformed by the interior.</p>
+        </div>
+        <img src="./projects/one%20sun/booklet/cutaway.png" alt="Cutaway view of the timber frame and enclosure" loading="lazy">
+      </section>
+      <section class="book-spread">
+        <img src="./projects/one%20sun/booklet/interior.png" alt="Visitors resting inside the pavilion beneath a shaft of golden light" loading="lazy">
+        <div>
+          <p>Inside, all surfaces are lined with hammered, gold-anodised aluminium. The irregular reflective finish disperses incoming light, converting a single beam into a diffuse, ambient glow that fills the entire volume. The result is a warm, luminous interior condition that contrasts sharply with the exterior climate.</p>
+          <p>Entry is provided through a narrow opening on the north façade. The pavilion does not prescribe use; it supports simple, passive occupation sitting, resting, or pausing. The experience is defined by light rather than program.</p>
+          <p>Material and construction are intentionally minimal. The project focuses its resources on the elements necessary to produce the spatial effect: structure, enclosure, reflective lining, and orientation. No additional systems or commercial functions are introduced.</p>
+          <p>Rather than generating new energy, the pavilion redistributes an existing one. Sunlight freely available yet unevenly accessible is captured and amplified to create a shared spatial resource. In doing so, A Room With One Sun challenges the assumption that comfort in the city must be mediated by consumption, proposing instead a space where warmth is simply given.</p>
+        </div>
+      </section>
+      <section class="book-spread sun-views" aria-label="Pavilion and site">
+        <img src="./projects/one%20sun/booklet/exterior.png" alt="The dark timber pavilion viewed from the pedestrian path" loading="lazy">
+        <img src="./projects/one%20sun/booklet/site.png" alt="Aerial view of the pavilion and surrounding streets" loading="lazy">
+      </section>
+      <section class="book-spread" aria-label="Construction">
+        <img src="./projects/one%20sun/booklet/axonometric.png" alt="Axonometric view of the charred timber panels and exposed frame" loading="lazy">
+        <img src="./projects/one%20sun/booklet/assembly.png" alt="Exploded axonometric drawing of the enclosure and structural frame" loading="lazy">
+      </section>
+      <section class="book-spread" aria-label="Architectural drawings">
+        <div><img src="./projects/one%20sun/booklet/plan.png" alt="Plan of the pavilion at two metres" loading="lazy"><p>Plan +2.00</p></div>
+        <div><img src="./projects/one%20sun/booklet/section.png" alt="Section through the pavilion showing the path of sunlight" loading="lazy"><p>Section A–A</p></div>
+      </section>
+    </article>
+  `;
+}
+
 function renderProjectModal(project) {
   modalTitlebar.textContent = `${project.title} / ${project.year}`;
   modalContent.scrollTop = 0;
   projectModal.scrollTop = 0;
+  if (project.slug === "one-sun") {
+    renderOneSunProject();
+    return;
+  }
   if (project.slug === "secondmatter") {
     renderSecondMatterProject();
     return;
