@@ -598,74 +598,93 @@ function groupProjectMedia(media) {
   return groups;
 }
 
-function renderSecondMatterProject(project, heroMedia, media, introLine) {
-  const frames = media.slice(1);
-  const frame = (index, label) => {
-    const src = frames[index];
-    if (!src) return "";
-    return `
-      <figure class="project-gallery-item${label ? " project-gallery-item--wide" : ""}">
-        <div class="project-gallery-image">
-          <img src="${src}" alt="${project.title} image ${index + 2}" loading="lazy" />
-        </div>
-      </figure>
-    `;
-  };
-
-  return `
-    <article class="project-article project-article--secondmatter">
-      <header class="project-hero">
-        <div class="project-hero-top">
-          <span class="meta-line">Selected work</span>
-          <div class="project-hero-tags">
-            <span>${project.year}</span>
-            <span>${project.type}</span>
-          </div>
-        </div>
-
-        <div class="project-hero-body">
-          <h2>${project.title}</h2>
-          <div class="project-hero-side">
-            <p class="project-hero-kicker">${introLine}</p>
-          </div>
+function renderSecondMatterProject() {
+  modalContent.innerHTML = `
+    <article class="matter-book">
+      <header class="matter-cover">
+        <img src="./projects/second%20matter/booklet/cover.jpg" alt="Three stacked SecondMatter blocks with contrasting strata">
+        <div>
+          <strong aria-hidden="true">II.</strong>
+          <h2>SecondMatter</h2>
+          <p>a strata-layered material,<br>object by object</p>
         </div>
       </header>
+      <section class="matter-spread matter-reverse">
+        <div class="matter-copy">
+          <h3>manifesto.</h3>
+          <p>The modern construction industry operates within a dynamic cycle of building, demolition, and renovation. Yet, architecture remains bound by highly extractive processes, wasteful material cycles, and an overreliance on resource-intensive industrial systems. SecondMatter challenges these paradigms by proposing a novel construction technology that upcycles Construction, Demolition, and Renovation Waste (CDRW) into a wide range of structural and non-structural architectural applications.</p>
+          <p>Our construction technology extends the lifespan of contemporary materials by merging ramming “a low-impact compaction technique” with jamming, where irregular aggregates are bound by friction and interlock for stability. Larger pieces of concrete waste are arranged at the center of the rammed element, forming a robust core reinforced with natural fibers. A fine granular mixture of brick and concrete aggregates is rammed around and within this core, providing lateral stability. The compacted particles are then bound by a blend of cement and a binder extracted from renovation waste. The result is a composite material with load-bearing capacity for monolithic walls, while its applications may extend to prefabricated infill panels and blocks, interior tiles, supporting columns, and steel-reinforced beams. Through this hybrid approach, enhanced by robotic optimization and automation, SecondMatter reclaims debris as a dynamic building resource.</p>
 
-      <figure class="project-hero-visual">
-        <div class="project-hero-image">
-          ${heroMedia}
         </div>
-      </figure>
-
-      <section class="project-meta-strip">
-        <div class="project-fact-row">
-          <span>Year</span>
-          <span>${project.year}</span>
-        </div>
-        <div class="project-fact-row">
-          <span>Type</span>
-          <span>${project.type}</span>
-        </div>
+        <img src="./projects/second%20matter/booklet/debris.jpg" alt="Mixed construction debris at a demolition site" loading="lazy">
       </section>
+      <section class="matter-spread matter-reverse">
+        <div class="matter-copy">
+          <h3>how big is the problem?</h3>
+          <p>By 2025, global construction waste is projected to reach 2.2 billion tons. Concrete, brick, and asphalt make up the bulk of it by volume. But volume isn’t where the real problem is.</p>
+          <p>Recovery rates vary wildly by material. Steel (98%) and asphalt and bitumen (95%) are almost entirely recycled, because established, highvalue supply chains already exist for them. Concrete follows at 85%. But brick is recovered at only 50%, glass at 21%, and gypsum at just 10%, not because these materials are harder to reuse, but because no comparable infrastructure has been built to absorb them.</p>
+          <p>That gap is where SecondMatter operates. Our process doesn’t depend on a single, high-purity waste stream. It works with whatever mixed aggregate is available, including concrete, brick, glass and gypsum, compacted and bound as one material. The problem was never that construction waste can’t be recycled. It’s that most of it isn’t, because it doesn’t fit the narrow streams recycling infrastructure was built for.</p>
 
-      <section class="project-gallery project-gallery--secondmatter">
-        ${frame(0)}
-        ${frame(1)}
-        ${frame(2, true)}
-        ${frame(3)}
-        ${frame(4)}
-        ${frame(5, true)}
-        ${frame(6)}
-        ${frame(7)}
-        ${frame(8, true)}
-        ${frame(9)}
+        </div>
+        <img src="./projects/second%20matter/booklet/recovery.jpg" alt="Diagram comparing recovery rates of construction materials" loading="lazy">
       </section>
+      <section class="matter-spread">
+        <div class="matter-copy">
+          <h3>about</h3>
+          <p>SecondMatter’s material system upcycles Construction and Demolition Recycled Waste (CDRW) into a hybrid, strata-layered material. Each piece is composed of 85% construction waste and only 15% virgin material, resulting in a 7% reduction in carbon emissions compared to conventional alternatives. With a compressive strength of 9 MPa, the material carries real structural load capacity we now put into objects built to last, not only walls built to code.</p>
+          <p>Municipal waste management infrastructure is essential to our process. Construction waste management companies already collect, sort, and crush CDRW, and we rely on these existing streams for a consistent supply of raw material.</p>
+          <p>Waste, however, is unpredictable in its composition. Compaction is a technique that relies on the mass and volume of particles rather than their chemical behaviour, which gives us the flexibility to work with whatever waste is available.</p>
+
+        </div>
+        <img src="./projects/second%20matter/booklet/site.jpg" alt="A yellow frame in a field of crushed construction waste" loading="lazy">
+      </section>
+      <section class="matter-spread">
+        <div class="matter-copy">
+          <h3>material composition</h3>
+          <p>Over more than a dozen experiments, we tested particle size, binder composition, and core reinforcement to arrive at a repeatable recipe: soil, construction sand, graded concrete and brick aggregate, clay powder, and a cement-based binder recovered from renovation waste.</p>
+          <p>Binder composition is what shifts the palette. Across trials mixing cement with clay powder, gypsum powder, and hydrated lime in different ratios, we found each combination pulls the color differently. Clay warms it toward ochre and terracotta, gypsum lightens it toward bone and sand, hydrated lime cools it toward grey. None of these choices change what the object is for; they change what it looks like sitting in a room, which is the only performance spec that matters now.</p>
+          <img src="./projects/second%20matter/booklet/texture.jpg" alt="Close-up of the compacted material samples" loading="lazy">
+        </div>
+        <img src="./projects/second%20matter/booklet/samples.jpg" alt="Nine test blocks showing variations in colour and aggregate" loading="lazy">
+      </section>
+      <section class="matter-spread">
+        <div class="matter-copy">
+
+          <p>The composition we work from — soil, construction sand, graded concrete and brick aggregate (10–20mm), clay powder, and a cement-based binder — is not a fixed formula, and that’s deliberate. Because the ratio of concrete to brick to gypsum shifts with whatever the waste stream delivers that week, every object carries a slightly different strata, a slightly different color run. The same process, a different cut of the city each time.</p>
+          <img src="./projects/second%20matter/booklet/aggregate.jpg" alt="Sorted granular materials ready for mixing" loading="lazy">
+        </div>
+        <img src="./projects/second%20matter/booklet/mixing.jpg" alt="Mixing the binder in a bucket" loading="lazy">
+      </section>
+      <section class="matter-spread">
+        <div class="matter-copy">
+          <h3>robotic production</h3>
+          <p>Ramming and jamming are, at their core, manual crafts. Compaction by hand, tuned by feel. What we’ve automated is the repeatable part of that craft, not the judgement it depends on. A 6-axis robotic arm delivers ramming force in fixed, measured increments, layer by layer, at a consistency no hand can hold for the length of a full cast. What stays manual is everything that decides how the piece will look: how much brick goes into this batch versus the last, how coarse the aggregate is ground, when a layer is ready for the next on top of it.</p>
+          <p>That division is what makes the strata legible. A hand-rammed layer varies in density unevenly, and the resulting bands blur into each other. A robotically rammed layer holds a near-uniform compaction across its full section, so the boundary between one layer and the next stays sharp. A clean line, not a gradient.</p>
+          <img src="./projects/second%20matter/booklet/ramming.jpg" alt="Detail of the robotic compaction process" loading="lazy">
+        </div>
+        <img src="./projects/second%20matter/booklet/arm.jpg" alt="Robotic arm and formwork in the fabrication workshop" loading="lazy">
+      </section>
+      <section class="matter-spread matter-project">
+        <div><h3>projects:</h3><img src="./projects/second%20matter/booklet/delivery.jpg" alt="Wrapped prototype strapped to a pallet" loading="lazy"></div>
+        <div><h3>IAAC final year exhibition</h3><img src="./projects/second%20matter/booklet/exhibition.jpg" alt="Full-scale arched prototype at the IAAC exhibition" loading="lazy"><p>2025</p></div>
+      </section>
+      <section class="matter-spread matter-project">
+        <div><h3>projects:</h3><img src="./projects/second%20matter/booklet/detail.jpg" alt="Close-up of the layered surface" loading="lazy"></div>
+        <div><h3>strata chair</h3><img src="./projects/second%20matter/booklet/chair.jpg" alt="Strata chair with a layered back and pale seat" loading="lazy"><p>2026</p></div>
+      </section>
+      <a href="./projects/second%20matter/booklet/SecondMatter.pdf" target="_blank" rel="noopener">Open the original booklet (PDF) &nearr;</a>
     </article>
   `;
 }
 
 function renderProjectModal(project) {
   modalTitlebar.textContent = `${project.title} / ${project.year}`;
+  modalContent.scrollTop = 0;
+  projectModal.scrollTop = 0;
+  if (project.slug === "secondmatter") {
+    renderSecondMatterProject();
+    return;
+  }
   const projectIndex = projects.findIndex((entry) => entry.slug === project.slug);
   const media = project.media?.length ? project.media : [project.thumbnail].filter(Boolean);
   const heroMedia = media[0]

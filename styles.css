@@ -1857,3 +1857,45 @@ img {
 .about-page dt { margin-top: 20px; font-weight: 600; }
 .about-page dd { margin: 4px 0; }
 .about-page a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* SecondMatter booklet */
+.project-window-content:has(.matter-book) { padding: 0; }
+.matter-book {
+  color: #151513;
+  background: white;
+  font: 16px/1.48 Georgia, "Times New Roman", serif;
+  padding-bottom: 48px;
+}
+.matter-cover {
+  display: grid;
+  grid-template-columns: 66% 34%;
+  align-items: end;
+  max-width: min(100%, 88svh);
+  margin: auto;
+}
+.matter-cover img, .matter-spread img { width: 100%; height: auto; }
+.matter-cover div { text-align: right; padding: 0 10% 16% 0; }
+.matter-cover strong { font: 900 clamp(36px, 5vw, 68px)/1 Arial, sans-serif; }
+.matter-cover h2 { font: bold clamp(16px, 2vw, 28px)/1.1 Georgia, serif; letter-spacing: -.05em; margin: 0; }
+.matter-cover p { font-size: clamp(12px, 1.2vw, 16px); line-height: 1.3; }
+.matter-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10%;
+  align-items: center;
+  padding: 6% 7%;
+}
+.matter-reverse > img { grid-area: 1 / 1; }
+.matter-copy h3, .matter-project h3 { margin: 0 0 1.6em; font: bold 1.1em/1.15 Georgia, serif; }
+.matter-copy p { margin: 0 0 1em; }
+.matter-copy img { margin-top: 24px; }
+.matter-project { align-items: start; }
+.matter-project p { text-align: right; margin: 6px 0 0; }
+.matter-book > a { margin-left: 7%; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) {
+  .matter-cover { grid-template-columns: 60% 40%; }
+  .matter-cover div { padding-right: 7%; }
+  .matter-spread { grid-template-columns: 1fr; gap: 24px; padding: 32px 6%; }
+  .matter-reverse > img { grid-area: auto; }
+  .matter-copy h3, .matter-project h3 { margin-bottom: 14px; }
+}
