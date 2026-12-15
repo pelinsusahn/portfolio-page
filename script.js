@@ -1,6 +1,6 @@
 const seedProjectRows = [
   ["TerraFlux", "TerraFlux.jpg", "2025", "Generative World", "Systems"],
-  ["SecondMatter", "SecondMatter.jpg", "2025", "Material System", "Matter"],
+  ["SecondMatter", "second matter/booklet/cover.jpg", "2026", "Material System", "Matter"],
   ["One Sun", "one sun.jpg", "2025", "Competition Project", "Worlds"],
   ["Waiting for Migration", "Waiting for Migration.jpg", "2025", "Competition Project", "Worlds"],
   ["922-Fabricated Surface", "922-Fabricated Surface.jpg", "2024", "Visual Study", "Images"],
@@ -11,7 +11,7 @@ const seedProjectRows = [
   ["Housing in Kadikoy", "Housing in kadıköy.png", "2022", "Housing Project", "Architecture"],
   ["Castellated RE-USE", "Castellated RE-USE.gif", "2026", "Material Research", "Matter"],
   ["Soul Metropolitan Library", "Soul Metropolitan Library.jpg", "2023", "Public Building", "Architecture"],
-  ["Urchin Pavilion", "Urchin Pavilion.png", "2026", "Pavilion Proposal", "Architecture"],
+  ["Urchin Pavilion", "Urchin Pavilion.png", "2024", "Pavilion Proposal", "Architecture"],
   ["Color Atlas", "Color Atlas.jpg", "2024", "Image Research", "Images"],
   ["Core Optimization", "Core Optimization.gif", "2026", "Structural Research", "Systems"],
   ["Counter Growth", "Counter Growth.png", "2025", "Territorial Study", "Systems"],
@@ -423,7 +423,7 @@ function buildProjectText(slug, title, type, category) {
 const seedProjects = seedProjectRows.map(([title, fileName, year, type, category]) => {
   const slug = title.toLowerCase().replaceAll(" ", "-");
   const coverFileName = title === "Housing in Kadikoy" ? "Housing in kad\u0131k\u00f6y.png" : fileName;
-  const thumbnail = `./projects/${encodeURIComponent(coverFileName)}`;
+  const thumbnail = `./projects/${coverFileName.split("/").map(encodeURIComponent).join("/")}`;
   const webMedia = (projectWebMediaBySlug[slug] || []).map(mediaPath);
   const media = webMedia.length
     ? slug === "one-sun"
@@ -463,8 +463,8 @@ const projectMap = new Map(
 );
 
 const projectOrder = [
-  "TerraFlux",
   "SecondMatter",
+  "TerraFlux",
   "One Sun",
   "Waiting for Migration",
   "922-Fabricated Surface",
@@ -600,8 +600,8 @@ function groupProjectMedia(media) {
 
 function renderSecondMatterProject() {
   modalContent.innerHTML = `
-    <article class="matter-book">
-      <header class="matter-cover">
+    <article class="project-book">
+      <header class="book-cover">
         <img src="./projects/second%20matter/booklet/cover.jpg" alt="Three stacked SecondMatter blocks with contrasting strata">
         <div>
           <strong aria-hidden="true">II.</strong>
@@ -609,7 +609,7 @@ function renderSecondMatterProject() {
           <p>a strata-layered material,<br>object by object</p>
         </div>
       </header>
-      <section class="matter-spread matter-reverse">
+      <section class="book-spread matter-reverse">
         <div class="matter-copy">
           <h3>manifesto.</h3>
           <p>The modern construction industry operates within a dynamic cycle of building, demolition, and renovation. Yet, architecture remains bound by highly extractive processes, wasteful material cycles, and an overreliance on resource-intensive industrial systems. SecondMatter challenges these paradigms by proposing a novel construction technology that upcycles Construction, Demolition, and Renovation Waste (CDRW) into a wide range of structural and non-structural architectural applications.</p>
@@ -618,7 +618,7 @@ function renderSecondMatterProject() {
         </div>
         <img src="./projects/second%20matter/booklet/debris.jpg" alt="Mixed construction debris at a demolition site" loading="lazy">
       </section>
-      <section class="matter-spread matter-reverse">
+      <section class="book-spread matter-reverse">
         <div class="matter-copy">
           <h3>how big is the problem?</h3>
           <p>By 2025, global construction waste is projected to reach 2.2 billion tons. Concrete, brick, and asphalt make up the bulk of it by volume. But volume isn’t where the real problem is.</p>
@@ -628,7 +628,7 @@ function renderSecondMatterProject() {
         </div>
         <img src="./projects/second%20matter/booklet/recovery.jpg" alt="Diagram comparing recovery rates of construction materials" loading="lazy">
       </section>
-      <section class="matter-spread">
+      <section class="book-spread">
         <div class="matter-copy">
           <h3>about</h3>
           <p>SecondMatter’s material system upcycles Construction and Demolition Recycled Waste (CDRW) into a hybrid, strata-layered material. Each piece is composed of 85% construction waste and only 15% virgin material, resulting in a 7% reduction in carbon emissions compared to conventional alternatives. With a compressive strength of 9 MPa, the material carries real structural load capacity we now put into objects built to last, not only walls built to code.</p>
@@ -638,7 +638,7 @@ function renderSecondMatterProject() {
         </div>
         <img src="./projects/second%20matter/booklet/site.jpg" alt="A yellow frame in a field of crushed construction waste" loading="lazy">
       </section>
-      <section class="matter-spread">
+      <section class="book-spread">
         <div class="matter-copy">
           <h3>material composition</h3>
           <p>Over more than a dozen experiments, we tested particle size, binder composition, and core reinforcement to arrive at a repeatable recipe: soil, construction sand, graded concrete and brick aggregate, clay powder, and a cement-based binder recovered from renovation waste.</p>
@@ -647,7 +647,7 @@ function renderSecondMatterProject() {
         </div>
         <img src="./projects/second%20matter/booklet/samples.jpg" alt="Nine test blocks showing variations in colour and aggregate" loading="lazy">
       </section>
-      <section class="matter-spread">
+      <section class="book-spread">
         <div class="matter-copy">
 
           <p>The composition we work from — soil, construction sand, graded concrete and brick aggregate (10–20mm), clay powder, and a cement-based binder — is not a fixed formula, and that’s deliberate. Because the ratio of concrete to brick to gypsum shifts with whatever the waste stream delivers that week, every object carries a slightly different strata, a slightly different color run. The same process, a different cut of the city each time.</p>
@@ -655,7 +655,7 @@ function renderSecondMatterProject() {
         </div>
         <img src="./projects/second%20matter/booklet/mixing.jpg" alt="Mixing the binder in a bucket" loading="lazy">
       </section>
-      <section class="matter-spread">
+      <section class="book-spread">
         <div class="matter-copy">
           <h3>robotic production</h3>
           <p>Ramming and jamming are, at their core, manual crafts. Compaction by hand, tuned by feel. What we’ve automated is the repeatable part of that craft, not the judgement it depends on. A 6-axis robotic arm delivers ramming force in fixed, measured increments, layer by layer, at a consistency no hand can hold for the length of a full cast. What stays manual is everything that decides how the piece will look: how much brick goes into this batch versus the last, how coarse the aggregate is ground, when a layer is ready for the next on top of it.</p>
@@ -664,11 +664,11 @@ function renderSecondMatterProject() {
         </div>
         <img src="./projects/second%20matter/booklet/arm.jpg" alt="Robotic arm and formwork in the fabrication workshop" loading="lazy">
       </section>
-      <section class="matter-spread matter-project">
+      <section class="book-spread matter-project">
         <div><h3>projects:</h3><img src="./projects/second%20matter/booklet/delivery.jpg" alt="Wrapped prototype strapped to a pallet" loading="lazy"></div>
         <div><h3>IAAC final year exhibition</h3><img src="./projects/second%20matter/booklet/exhibition.jpg" alt="Full-scale arched prototype at the IAAC exhibition" loading="lazy"><p>2025</p></div>
       </section>
-      <section class="matter-spread matter-project">
+      <section class="book-spread matter-project">
         <div><h3>projects:</h3><img src="./projects/second%20matter/booklet/detail.jpg" alt="Close-up of the layered surface" loading="lazy"></div>
         <div><h3>strata chair</h3><img src="./projects/second%20matter/booklet/chair.jpg" alt="Strata chair with a layered back and pale seat" loading="lazy"><p>2026</p></div>
       </section>
