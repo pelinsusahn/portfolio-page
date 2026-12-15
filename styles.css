@@ -1931,3 +1931,15 @@ img {
   .sun-book .book-spread > div { padding: 4% 7%; }
   .sun-book .book-spread { font-size: min(14px, 2.5cqw); }
 }
+
+.iaac-book header, .iaac-book footer { padding: 5% 6% 0; }
+.iaac-book h2 { font: 400 clamp(27px, 4.4cqw, 54px)/1.08 Georgia, serif; letter-spacing: -.04em; margin: 0; }
+.iaac-book .book-spread > img { padding: 7%; }
+.iaac-book .book-spread > div { padding: 10%; }
+.iaac-book footer { padding-top: 2%; line-height: 1.5; }
+.iaac-book footer strong { margin-right: .6em; }
+.iaac-book footer a { text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 900px) {
+  .iaac-book .book-spread { font-size: 13px; }
+  .iaac-book .book-spread > img { grid-area: 1 / 1; }
+}

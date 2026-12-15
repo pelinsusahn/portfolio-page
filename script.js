@@ -3,18 +3,18 @@ const seedProjectRows = [
   ["SecondMatter", "second matter/booklet/cover.jpg", "2026", "Material System", "Matter"],
   ["One Sun", "one sun.jpg", "2026", "Competition Project", "Worlds"],
   ["Waiting for Migration", "Waiting for Migration.jpg", "2025", "Competition Project", "Worlds"],
-  ["922-Fabricated Surface", "922-Fabricated Surface.jpg", "2024", "Visual Study", "Images"],
+  ["922", "922-Fabricated Surface.jpg", "2025", "Visual Study", "Images"],
   ["After Everyone Left", "After Everyone Left.jpg", "2025", "Competition Project", "Worlds"],
   ["Commune for Elderly", "Commune for Elderly.png", "2024", "Housing Proposal", "Architecture"],
   ["Corrrupted Parliment", "Corrrupted Parliment.jpg", "2024", "Speculative Institution", "Worlds"],
   ["Hospital Clinic", "Hospital Clinic.png", "2023", "Professional Work", "Architecture"],
   ["Housing in Kadikoy", "Housing in kadıköy.png", "2022", "Housing Project", "Architecture"],
-  ["Castellated RE-USE", "Castellated RE-USE.gif", "2026", "Material Research", "Matter"],
+  ["Castellated RE-USE", "Castellated RE-USE.gif", "2025", "Material Research", "Matter"],
   ["Soul Metropolitan Library", "Soul Metropolitan Library.jpg", "2023", "Public Building", "Architecture"],
   ["Urchin Pavilion", "Urchin Pavilion.png", "2024", "Pavilion Proposal", "Architecture"],
   ["Color Atlas", "Color Atlas.jpg", "2024", "Image Research", "Images"],
-  ["Core Optimization", "Core Optimization.gif", "2026", "Structural Research", "Systems"],
-  ["Counter Growth", "Counter Growth.png", "2025", "Territorial Study", "Systems"],
+  ["Core Stone Placement Optimization", "Core Optimization.gif", "2025", "Structural Research", "Systems"],
+  ["Garden of Redox", "Counter Growth.png", "2025", "Territorial Study", "Systems"],
   ["Llum", "Llum.png", "2025", "Spatial Experiment", "Images"],
   ["When Things Get Out of Hand", "When Things Get Out of Hand.jpg", "2025", "Narrative Project", "Worlds"],
   ["Fractal Clay", "Fractal Clay.gif", "2024", "Material Research", "Matter"],
@@ -476,7 +476,7 @@ const projectOrder = [
   "One Sun",
   "TerraFlux",
   "Waiting for Migration",
-  "922-Fabricated Surface",
+  "922",
   "After Everyone Left",
   "Commune for Elderly",
   "Corrrupted Parliment",
@@ -487,10 +487,10 @@ const projectOrder = [
   "Urchin Pavilion",
   "Fractal Clay",
   "Castellated RE-USE",
-  "Counter Growth",
+  "Garden of Redox",
   "Llum",
   "When Things Get Out of Hand",
-  "Core Optimization",
+  "Core Stone Placement Optimization",
   "Wood Joinery",
   "Woodcraft",
   "Workshop Prototype",
@@ -722,10 +722,202 @@ function renderOneSunProject() {
   `;
 }
 
+const iaacBooks = {
+  "garden-of-redox": {
+    "source": "https://blog.iaac.net/garden-of-redox/",
+    "course": "Ecologies of Counter-Growth",
+    "team": "Josefina Lo Prete, Pelinsu Şahin, Deniz İpek Karataş, Andrew Cardona, Ritu Vora and Danielle Louise Ferreira Santos",
+    "tutors": "Cristina Goberna",
+    "pages": [
+      {
+        "image": "1.png",
+        "heading": "The soil remembers, the garden responds",
+        "text": "In Barcelona’s Zona Franca, the ground holds a record of the factories that once occupied it. We imagined a garden where visitors could read that history through the soil, the plants and the organisms living among their roots."
+      },
+      {
+        "image": "2.png",
+        "heading": "The promise below",
+        "text": "Our story begins at the edge of the sea. Adam and Eve arrive in a fertile landscape and mine its roots. As factories replace orchards, hexavalent chromium seeps into the ground."
+      },
+      {
+        "image": "3.png",
+        "heading": "The garden of consequence",
+        "text": "A second garden grows beside the industrial landscape. Its plants and its inhabitants bear the marks of contamination. The drawings follow the pollution underground, where its effects are harder to see."
+      },
+      {
+        "image": "4.png",
+        "heading": "The synthetic forest",
+        "text": "In the final scene, the Chromecore Twins take on different parts of the landscape. Abel works with microbes below ground, while Cain tends deep-rooted plants above. Their fictional partnership imagines how a public park might care for contaminated soil over generations."
+      }
+    ]
+  },
+  "core-stone-placement-optimization": {
+    "source": "https://blog.iaac.net/core-stone-placement-optimization/",
+    "course": "Computational Design I · Level 2",
+    "team": "Deniz İpek Karataş and Pelinsu Şahin",
+    "tutors": "Rodrigo Aguirre and Akshay Madapura",
+    "pages": [
+      {
+        "image": "1.png",
+        "heading": "A core for SecondMatter",
+        "text": "How can irregular pieces of demolition waste fit together inside a fixed volume? We used Grasshopper and Galapagos to study the shapes of the fragments and the way they settle against one another."
+      },
+      {
+        "image": "2.png",
+        "heading": "Jamming and ramming",
+        "text": "Larger fragments form the core of the element. Contact between their surfaces creates friction, while the surrounding fine aggregate is compacted in layers. The model isolates the core so we can study the arrangement of the stones."
+      },
+      {
+        "image": "3.jpeg",
+        "heading": "Choosing the geometry",
+        "text": "We compared variations in stone geometry before testing placement. Changing the shape of a fragment changes its points of contact and the space available to its neighbours."
+      },
+      {
+        "image": "4.gif",
+        "heading": "Placing the stones",
+        "text": "The search takes place inside a defined boundary. Each iteration rearranges the fragments, letting us compare how tightly they pack and how their shapes interlock."
+      }
+    ]
+  },
+  "922": {
+    "source": "https://blog.iaac.net/pavillion-922/",
+    "course": "Computational Design I · Level 2",
+    "team": "Deniz İpek Karataş and Pelinsu Şahin",
+    "tutors": "Rodrigo Aguirre and Akshay Madapura",
+    "pages": [
+      {
+        "image": "1.png",
+        "heading": "A shaded rooftop",
+        "text": "On a sunny student rooftop, a folded canopy creates a place to rest. Its name comes from the 922 distinct pieces that make up the surface."
+      },
+      {
+        "image": "2.png",
+        "heading": "Sun and shade",
+        "text": "We studied how the position of the sun changes the shadow on the roof. The aim was to give students a comfortable place to pause during the day."
+      },
+      {
+        "image": "3.png",
+        "heading": "Finding the form",
+        "text": "We tested a series of parametric models, adjusting the openings and the points where the pavilion meets the ground. Each change affected the path of the loads through the surface."
+      },
+      {
+        "image": "4.gif",
+        "heading": "From mesh to strips",
+        "text": "The digital surface breaks down into individual mesh pieces. Dashed lines mark the folds that shape the strips. At the edges, folded tabs meet and are secured with bolts."
+      },
+      {
+        "image": "5.png",
+        "heading": "Inside the canopy",
+        "text": "Seen from below, the folds read as a continuous pattern. At close range, each change of direction reveals the seams between individual pieces."
+      }
+    ]
+  },
+  "castellated-re-use": {
+    "source": "https://blog.iaac.net/castellated-re-use/",
+    "course": "Structural Design Essentials",
+    "team": "Senem Kaya, Deniz İpek Karataş, Pelinsu Şahin and Andrew Cardona",
+    "tutors": "Manja van de Worp and Gabriel Wosiack Teixeira",
+    "pages": [
+      {
+        "image": "1.jpg",
+        "heading": "A second life for offcuts",
+        "text": "We explored how reclaimed timber could support additions to Alejandro Aravena’s Quinta Monroy housing. The starting point was a pine offcut and a question about how much depth we could gain from a single plank."
+      },
+      {
+        "image": "2.png",
+        "heading": "Room to grow",
+        "text": "We tested two ways of extending the homes. One makes the roof accessible. The other opens up shared space by replacing parts of the existing walls with a structural frame."
+      },
+      {
+        "image": "3.jpg",
+        "heading": "Cut and shift",
+        "text": "A repeating cut divides the plank into two complementary edges. Shifting the halves apart creates a deeper beam with a row of openings. We tested several joints before selecting twelve dowels and a small connecting piece."
+      },
+      {
+        "image": "4.jpg",
+        "heading": "Modelling the beam",
+        "text": "We used Karamba3D to examine how the beam deformed under load. The simulation drew our attention to shear and the risk of cracking near the ends."
+      },
+      {
+        "image": "5.gif",
+        "heading": "Load test",
+        "text": "In the workshop, the beam cracked and eventually buckled. The physical test recorded a maximum load of 42 kg and a maximum deformation of 3 cm."
+      },
+      {
+        "image": "6.png",
+        "heading": "Reading the test",
+        "text": "The graph records the response of the physical beam as the load increased. We compared the measured deformation with the digital model to identify where the two behaviours diverged."
+      }
+    ]
+  },
+  "urchin-pavilion": {
+    "source": "https://blog.iaac.net/urchin-pavilion/",
+    "course": "Computational Design I · Level 2",
+    "team": "Deniz İpek Karataş and Pelinsu Şahin",
+    "tutors": "Rodrigo Aguirre and Akshay Madapura",
+    "pages": [
+      {
+        "image": "1.jpg",
+        "heading": "Plaça de Sant Pere",
+        "text": "In Barcelona’s Plaça de Sant Pere, the space between the statue and the trees sets the limits of the pavilion. The entrances follow the paths people already take across the square."
+      },
+      {
+        "image": "2.png",
+        "heading": "Reading the square",
+        "text": "Site photographs trace the edges of the open space. The trees frame the approach, and the statue provides a fixed point from which to map the pavilion."
+      },
+      {
+        "image": "3.png",
+        "heading": "Paths and openings",
+        "text": "We used the statue as the centre of the plan. Where pedestrian routes cross the perimeter, the surface opens to let people pass through."
+      },
+      {
+        "image": "4.png",
+        "heading": "The sea urchin",
+        "text": "The segmented shell of a sea urchin offered a way to think about a curved surface made from repeating parts. We studied how openings could vary across that surface."
+      },
+      {
+        "image": "5.png",
+        "heading": "Geometry trials",
+        "text": "The computational model let us compare patterns of perforation. Changing the size and distribution of openings produced different degrees of enclosure across the shell."
+      }
+    ]
+  }
+};
+
+function renderIaacBook(project, book) {
+  const folder = "./projects/iaac/" + project.slug + "/";
+  const spreads = book.pages.map((page, index) => `
+    <section class="book-spread ${index % 2 ? "" : "matter-reverse"}">
+      <div>
+        <h3>${page.heading}</h3>
+        <p>${page.text}</p>
+      </div>
+      <img src="${folder}${page.image}" alt="${project.title} — ${page.heading}" loading="${index ? "lazy" : "eager"}">
+    </section>
+  `).join("");
+
+  modalContent.innerHTML = `
+    <article class="project-book iaac-book">
+      <header><h2>${project.title}</h2><p>IAAC · ${book.course} · ${project.year}</p></header>
+      ${spreads}
+      <footer>
+        <p><strong>Project team</strong> ${book.team}</p>
+        <p><strong>Faculty</strong> ${book.tutors}</p>
+        <a href="${book.source}" target="_blank" rel="noopener">Read the project on IAAC Blog &nearr;</a>
+      </footer>
+    </article>
+  `;
+}
+
 function renderProjectModal(project) {
   modalTitlebar.textContent = `${project.title} / ${project.year}`;
   modalContent.scrollTop = 0;
   projectModal.scrollTop = 0;
+  if (iaacBooks[project.slug]) {
+    renderIaacBook(project, iaacBooks[project.slug]);
+    return;
+  }
   if (project.slug === "one-sun") {
     renderOneSunProject();
     return;
