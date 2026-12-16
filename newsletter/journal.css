@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #161615; background: #fcfcfa; font: 14px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+a { color: inherit; text-underline-offset: 4px; }
+.mast { display: grid; grid-template-columns: 1fr auto 1fr; padding: 18px 4vw; align-items: center; border-bottom: 1px solid #dededb; }
+.mast strong { font-size: 20px; letter-spacing: -.06em; }
+.mast a { text-decoration: none; }
+.mast a:last-child { justify-self: end; }
+.mast a:hover, .entry:hover h2 { text-decoration: underline; }
+#journal { max-width: 1080px; padding: 0 5vw 100px; margin: auto; }
+.archive-heading { display: flex; align-items: center; justify-content: space-between; margin: 7vh auto 5vh; }
+.archive-heading img { width: clamp(52px, 10vw, 120px); }
+.archive-heading h1 { font-size: clamp(38px, 9vw, 108px); font-weight: 500; letter-spacing: -.075em; margin: 0; }
+.entry { border-top: 1px solid #ccc; padding: 24px 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; text-decoration: none; overflow-wrap: anywhere; }
+.entry img { width: clamp(85px, 16vw, 190px); aspect-ratio: 4/3; object-fit: cover; }
+.entry h2 { margin: 6px 0; font: 400 clamp(25px, 3vw, 42px)/1.1 Georgia, serif; letter-spacing: -.04em; }
+.story { max-width: 840px; margin: 60px auto; overflow-wrap: anywhere; }
+.story h1 { font: 400 clamp(38px, 5vw, 72px)/1.05 Georgia, serif; letter-spacing: -.05em; margin: 14px auto 36px; }
+.story p { white-space: pre-wrap; font: 18px/1.65 Georgia, serif; max-width: 620px; margin: 1.5em auto; }
+.story figure { margin: 36px 0; }
+.story img { display: block; max-width: 100%; max-height: 90svh; margin: auto; }
+time, figcaption { color: #62625e; font-size: 13px; }
+figcaption { margin-top: 10px; text-align: center; }
+@media(max-width:500px){ .mast { font-size: 12px; } .mast strong { font-size: 16px; } }
