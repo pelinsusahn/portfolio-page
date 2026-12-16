@@ -1960,7 +1960,7 @@ img {
   .paired-plates img { max-height: 88cqw; }
 }
 
-.lumen-mine header { max-width: 60ch; line-height: 1.5; }
+.lumen-mine header { text-align: center; margin-inline: auto; width: 88%; max-width: 60ch; line-height: 1.5; }
 .lumen-mine header p:first-of-type { margin: .35em 0 1.6em; font-size: 1.2em; }
 .lumen-images {
   display: grid;
@@ -1969,4 +1969,22 @@ img {
   margin: 0 6%;
 }
 .lumen-images img { width: 100%; height: auto; }
-.lumen-images img:nth-child(-n+2) { grid-column: 1 / -1; }
+.lumen-images img:nth-child(-n+2) { grid-column: 1 / -1; width: 72%; justify-self: center; }
+
+.terra-book section { padding: 3% 0; margin: 0 3%; border-top: 1px solid; display: grid; gap: 5%; }
+.terra-book { padding: 3% 0; font-size: clamp(12px, 1.18vw, 13px); }
+.terra-book img { width: 100%; height: auto; }
+.terra-book a { display: block; cursor: zoom-in; }
+.terra-book h2 { font: 400 2em/1.05 Georgia, serif; letter-spacing: -.04em; }
+.terra-book h3 { margin: 0 0 1.5em; font-size: 1em; }
+.terra-book h4 { margin: 1em 0 0; }
+.terra-intro { grid-template-columns: 32% 63%; align-items: center; }
+.terra-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.terra-growth { align-items: center; }
+.terra-comparison, .terra-systems { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1em; }
+.terra-comparison { align-content: center; }
+.terra-book > a { width: 65%; margin: 3% auto; }
+@container (max-width: 760px) {
+  .terra-book section { grid-template-columns: 1fr; gap: 24px; padding: 24px 0; margin: 0 6%; }
+  .terra-book > a { width: 88%; }
+}

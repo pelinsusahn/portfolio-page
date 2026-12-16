@@ -18,7 +18,7 @@ const seedProjectRows = [
   ["Llum", "Llum.png", "2026", "Spatial Experiment", "Images"],
   ["When Things Get Out of Hand", "When Things Get Out of Hand.jpg", "2025", "Narrative Project", "Worlds"],
   ["Fractal Clay", "Fractal Clay.gif", "2024", "Material Research", "Matter"],
-  ["Wood Joinery", "Wood Joinery.jpg", "2026", "Joinery Study", "Matter"],
+  ["Wood Joinery", "Wood Joinery.jpg", "2024", "IAAC · Joinery Study", "Matter"],
   ["Woodcraft", "Woodcraft.png", "2024", "Fabrication Research", "Matter"],
   ["Workshop Prototype", "Workshop Prototype.jpg", "2024", "Prototype Study", "Matter"],
 ];
@@ -907,6 +907,55 @@ function renderIaacBook(project, book) {
   `;
 }
 
+function renderTerraFluxProject() {
+  const picture = (name, alt) => {
+    const src = mediaPath("terraflux/portfolio/" + name);
+    return `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}"></a>`;
+  };
+  modalContent.innerHTML = `
+    <article class="project-book terra-book">
+      <section class="terra-intro">
+        <div>
+          <h2>TerraFlux<br><em>The Cloud that Rains</em></h2>
+          <p>IAAC · Introductory Studio G3<br>Fall 2024–2025<br>Tutors · Carmelo Zappulla and Sebastian Amorelli</p>
+          <p>Group project. All renders and drawings reproduced by Pelinsu Sahin.</p>
+          <p>TerraFlux explores a speculative future shaped by rapid technological advancement and the integration of AI into everyday life. The project investigates how architecture might evolve under conditions of continuous data-driven growth and autonomous systems.</p>
+          <p>The design was developed through a procedural workflow using Houdini, Blender, and Rhino/Grasshopper. Custom scripts generated clustered spatial systems from an evolving library of materials and geometries.</p>
+          <p>The resulting scenarios show how built environments could adapt, expand and reorganise over time in response to changing conditions.</p>
+        </div>
+        ${picture("cover.webp","TerraFlux industrial structure against a dark background")}
+      </section>
+      <section class="terra-pair">
+        <div><h3>Map of Tarragona</h3>${picture("map.webp","Tarragona site map and landscape collage")}</div>
+        <div class="terra-comparison">
+          <div><h3>Current situation</h3>${picture("current.webp","Aerial view of the refinery site")}<p>The Repsol oil refinery in Tarragona is the starting point for a transition from industrial production to a landscape shaped by technology.</p></div>
+          <div><h3>After singularity</h3>${picture("singularity.webp","The speculative refinery landscape after transformation")}<p>The repurposed refinery becomes a model for urban development where physical, digital and biological systems overlap.</p></div>
+        </div>
+      </section>
+      <section class="terra-pair terra-growth">
+        <div>
+          <h3>Procedural growth of environmental data in Houdini FX</h3>
+          ${picture("growth.gif","Animated environmental data tracing the growth of the site in Houdini")}
+          <p>The project begins with an analysis of the site’s existing structures. Every building, tower, pipeline and fragment is documented, catalogued and assessed for its spatial and material potential. We treat this infrastructure as raw data that can be reorganised and repurposed for new functions.</p>
+        </div>
+        ${picture("section.webp","Section through the vertical layers of the repurposed refinery")}
+      </section>
+      <section class="terra-pair">
+        <div><h3>Systems</h3>
+          <div class="terra-systems">
+            <div>${picture("movement.webp","Physical activity system")}<h4>Physical activities</h4><p>Paths, mazes and open spaces encourage movement. Physical activity generates feedback for the system.</p></div>
+            <div>${picture("generative.webp","Generative system")}<h4>Generative system</h4><p>Collected data guides creative, agricultural and energy production.</p></div>
+            <div>${picture("data.webp","Data collection system")}<h4>Data system</h4><p>Sensors and drones collect real-time environmental data, connecting the systems in a living network.</p></div>
+            <div>${picture("water.webp","Water recycling system")}<h4>Water system</h4><p>Clean water from fuel cells cools servers. Wetlands filter greywater for gardens and local ecosystems.</p></div>
+          </div>
+        </div>
+        <div><h3>Plan</h3>${picture("plan.webp","Site plan showing layers of infrastructure and natural systems")}</div>
+      </section>
+      ${picture("detail.webp","Close-up of the TerraFlux structure")}
+    </article>
+  `;
+}
+
 function renderLlumProject() {
   modalContent.innerHTML = `
     <article class="project-book portfolio-book lumen-mine">
@@ -932,6 +981,10 @@ function renderProjectModal(project) {
   modalTitlebar.textContent = `${project.title} / ${project.year}`;
   modalContent.scrollTop = 0;
   projectModal.scrollTop = 0;
+  if (project.slug === "terraflux") {
+    renderTerraFluxProject();
+    return;
+  }
   if (project.slug === "llum") {
     renderLlumProject();
     return;
