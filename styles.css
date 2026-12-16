@@ -1972,7 +1972,7 @@ img {
 .lumen-images img:nth-child(-n+2) { grid-column: 1 / -1; width: 72%; justify-self: center; }
 
 .terra-book section { padding: 3% 0; margin: 0 3%; border-top: 1px solid; display: grid; gap: 5%; }
-.terra-book { padding: 3% 0; font-size: clamp(12px, 1.18vw, 13px); }
+.terra-book { padding: 3% 0; font-size: 11px; line-height: 1.4; }
 .terra-book img { width: 100%; height: auto; }
 .terra-book a { display: block; cursor: zoom-in; }
 .terra-book h2 { font: 400 2em/1.05 Georgia, serif; letter-spacing: -.04em; }
@@ -1983,8 +1983,10 @@ img {
 .terra-growth { align-items: center; }
 .terra-comparison, .terra-systems { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1em; }
 .terra-comparison { align-content: center; }
-.terra-book > a { width: 65%; margin: 3% auto; }
+.terra-book > a { width: 94%; margin: 0 auto 3%; }
+.terra-systems { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @container (max-width: 760px) {
-  .terra-book section { grid-template-columns: 1fr; gap: 24px; padding: 24px 0; margin: 0 6%; }
+  .terra-book section { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px 0; margin: 0 6%; }
   .terra-book > a { width: 88%; }
+  .terra-systems { overflow-x: auto; grid-template-columns: repeat(4, minmax(145px, 1fr)); }
 }

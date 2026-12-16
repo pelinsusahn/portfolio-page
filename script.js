@@ -938,9 +938,10 @@ function renderTerraFluxProject() {
           ${picture("growth.gif","Animated environmental data tracing the growth of the site in Houdini")}
           <p>The project begins with an analysis of the site’s existing structures. Every building, tower, pipeline and fragment is documented, catalogued and assessed for its spatial and material potential. We treat this infrastructure as raw data that can be reorganised and repurposed for new functions.</p>
         </div>
-        ${picture("section.webp","Section through the vertical layers of the repurposed refinery")}
+        ${picture("detail.webp","Close-up of the TerraFlux structure")}
       </section>
-      <section class="terra-pair">
+      ${picture("section.webp","Section through the vertical layers of the repurposed refinery")}
+      <section>
         <div><h3>Systems</h3>
           <div class="terra-systems">
             <div>${picture("movement.webp","Physical activity system")}<h4>Physical activities</h4><p>Paths, mazes and open spaces encourage movement. Physical activity generates feedback for the system.</p></div>
@@ -949,9 +950,10 @@ function renderTerraFluxProject() {
             <div>${picture("water.webp","Water recycling system")}<h4>Water system</h4><p>Clean water from fuel cells cools servers. Wetlands filter greywater for gardens and local ecosystems.</p></div>
           </div>
         </div>
+      </section>
+      <section>
         <div><h3>Plan</h3>${picture("plan.webp","Site plan showing layers of infrastructure and natural systems")}</div>
       </section>
-      ${picture("detail.webp","Close-up of the TerraFlux structure")}
     </article>
   `;
 }
