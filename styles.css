@@ -1943,3 +1943,30 @@ img {
   .iaac-book .book-spread { font-size: 13px; }
   .iaac-book .book-spread > img { grid-area: 1 / 1; }
 }
+
+.portfolio-book header { margin: 0 6%; padding: 5% 0 3%; }
+.portfolio-book h2 { margin: 0; font: 400 clamp(27px, 4.4cqw, 54px)/1.08 Georgia, serif; letter-spacing: -.04em; }
+.portfolio-book header p { margin-bottom: 0; }
+.portfolio-plate { display: grid; place-items: center; cursor: zoom-in; }
+.portfolio-plate img { width: 100%; height: auto; object-fit: contain; }
+.portfolio-book > .portfolio-plate img { max-height: 70svh; }
+.portfolio-plates { display: grid; gap: 4cqw; }
+.paired-plates { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; }
+.paired-plates .portfolio-plate { aspect-ratio: 1; padding: 6%; }
+.paired-plates img { max-height: 44cqw; }
+.clay-intro { max-width: 52ch; margin: 5% auto; padding: 0 6%; }
+@container (max-width: 650px) {
+  .paired-plates { grid-template-columns: 1fr; }
+  .paired-plates img { max-height: 88cqw; }
+}
+
+.lumen-mine header { max-width: 60ch; line-height: 1.5; }
+.lumen-mine header p:first-of-type { margin: .35em 0 1.6em; font-size: 1.2em; }
+.lumen-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1.4cqw, 16px);
+  margin: 0 6%;
+}
+.lumen-images img { width: 100%; height: auto; }
+.lumen-images img:nth-child(-n+2) { grid-column: 1 / -1; }

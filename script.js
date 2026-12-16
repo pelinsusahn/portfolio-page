@@ -15,7 +15,7 @@ const seedProjectRows = [
   ["Color Atlas", "Color Atlas.jpg", "2024", "Image Research", "Images"],
   ["Core Stone Placement Optimization", "Core Optimization.gif", "2025", "Structural Research", "Systems"],
   ["Garden of Redox", "Counter Growth.png", "2025", "Territorial Study", "Systems"],
-  ["Llum", "Llum.png", "2025", "Spatial Experiment", "Images"],
+  ["Llum", "Llum.png", "2026", "Spatial Experiment", "Images"],
   ["When Things Get Out of Hand", "When Things Get Out of Hand.jpg", "2025", "Narrative Project", "Worlds"],
   ["Fractal Clay", "Fractal Clay.gif", "2024", "Material Research", "Matter"],
   ["Wood Joinery", "Wood Joinery.jpg", "2026", "Joinery Study", "Matter"],
@@ -145,25 +145,23 @@ const projectMediaBySlug = {
   ],
   "fractal-clay": [
     "Fractal Clay/1.png",
-    "Fractal Clay/10.png",
-    "Fractal Clay/10-1.gif",
-    "Fractal Clay/10-2.gif",
     "Fractal Clay/2.png",
-    "Fractal Clay/2-3.png",
-    "Fractal Clay/2-4.png",
     "Fractal Clay/3.png",
     "Fractal Clay/4.png",
-    "Fractal Clay/5.png",
     "Fractal Clay/5-2.png",
-    "Fractal Clay/6.png",
+    "Fractal Clay/5.png",
     "Fractal Clay/6-2.png",
-    "Fractal Clay/7.png",
+    "Fractal Clay/6.png",
     "Fractal Clay/7-2.png",
-    "Fractal Clay/8.png",
+    "Fractal Clay/7.png",
     "Fractal Clay/8-2.png",
-    "Fractal Clay/9.png",
+    "Fractal Clay/8.png",
     "Fractal Clay/9-1.png",
     "Fractal Clay/9-2.png",
+    "Fractal Clay/9.png",
+    "Fractal Clay/10-1.gif",
+    "Fractal Clay/10-2.gif",
+    "Fractal Clay/10.png",
   ],
   "hospital-clinic": [
     "hospital clinic/diagram2.jpg",
@@ -250,7 +248,6 @@ const projectMediaBySlug = {
     "Wood Joinery/3.jpg",
     "Wood Joinery/4.jpg",
     "Wood Joinery/5.jpg",
-    "Wood Joinery/6.jpg",
     "Wood Joinery/7.jpg",
   ],
   "workshop-prototype": [
@@ -910,10 +907,35 @@ function renderIaacBook(project, book) {
   `;
 }
 
+function renderLlumProject() {
+  modalContent.innerHTML = `
+    <article class="project-book portfolio-book lumen-mine">
+      <header>
+        <h2>Lumen Mine</h2>
+        <p><em>Light as extracted matter.</em></p>
+        <p>Each lumen originates from the ground: rare earths, phosphors, silica, lithium, copper. The project turns light back into its material essence. Showing that every glow, every pixel, is the result of a chain of extraction, and refinement.</p>
+        <p>The installation enacts a small-scale energy cycle where illumination itself produces, alters, or fabricates material forms.</p>
+      </header>
+      <div class="lumen-images">
+        <img src="./projects/llum/lumen-mine/2-1.gif" width="1313" height="516" alt="Lumen Mine installation, first animation">
+        <img src="./projects/llum/lumen-mine/2-2.gif" width="1313" height="516" alt="Lumen Mine installation, second animation">
+        <img src="./projects/llum/lumen-mine/0.jpg" width="1080" height="1492" alt="Lumen Mine, first portrait view" loading="lazy">
+        <img src="./projects/llum/lumen-mine/0-0.png" width="1080" height="1492" alt="Lumen Mine, second portrait view" loading="lazy">
+        <img src="./projects/llum/lumen-mine/1.jpg" width="1080" height="1080" alt="Lumen Mine, first square view" loading="lazy">
+        <img src="./projects/llum/lumen-mine/1-1.png" width="1080" height="1080" alt="Lumen Mine, second square view" loading="lazy">
+      </div>
+    </article>
+  `;
+}
+
 function renderProjectModal(project) {
   modalTitlebar.textContent = `${project.title} / ${project.year}`;
   modalContent.scrollTop = 0;
   projectModal.scrollTop = 0;
+  if (project.slug === "llum") {
+    renderLlumProject();
+    return;
+  }
   if (iaacBooks[project.slug]) {
     renderIaacBook(project, iaacBooks[project.slug]);
     return;
@@ -926,68 +948,37 @@ function renderProjectModal(project) {
     renderSecondMatterProject();
     return;
   }
-  const projectIndex = projects.findIndex((entry) => entry.slug === project.slug);
-  const media = project.media?.length ? project.media : [project.thumbnail].filter(Boolean);
-  const heroMedia = media[0]
-    ? `<img src="${media[0]}" alt="${project.title} project image" />`
-    : projectPlaceholderMarkup(projectIndex < 0 ? 0 : projectIndex);
-  const introLine = [project.type, project.year].filter(Boolean).join(" / ");
-  const galleryMarkup = media.slice(1).filter(Boolean).map((src, index) => `
-    <figure class="project-gallery-item project-gallery-item--wide">
-      <div class="project-gallery-image">
-        <img src="${src}" alt="${project.title} image ${index + 2}" loading="lazy" />
-      </div>
-    </figure>
-  `).join("");
+  const source = projectWebMediaBySlug[project.slug] || projectMediaBySlug[project.slug] || [];
+  const images = source.map(mediaPath);
+  const isClay = project.slug === "fractal-clay";
+  const isMigration = project.slug === "waiting-for-migration";
+  const cover = isMigration ? images.pop() : project.thumbnail;
+  const showCover = !images.length || isMigration || isClay || project.slug === "wood-joinery";
+  function plate(src, index) {
+    return `<a class="portfolio-plate" href="${src}" target="_blank" rel="noopener">
+      <img src="${src}" alt="${project.title} — ${index === 0 ? "cover" : "plate " + index}" loading="${index < 2 ? "eager" : "lazy"}">
+    </a>`;
+  }
 
   modalContent.innerHTML = `
-    <article class="project-article">
-      <header class="project-hero">
-        <div class="project-hero-top">
-          <span class="meta-line">Selected work</span>
-          <div class="project-hero-tags">
-            <span>${project.year}</span>
-            <span>${project.type}</span>
-          </div>
-        </div>
-
-        <div class="project-hero-body">
-          <h2>${project.title}</h2>
-          <div class="project-hero-side">
-            <p class="project-hero-kicker">${introLine}</p>
-          </div>
-        </div>
+    <article class="project-book portfolio-book">
+      <header>
+        <h2>${project.title}</h2>
+        <p>${project.type} &middot; ${project.year}</p>
       </header>
-
-      <figure class="project-hero-visual">
-        <div class="project-hero-image">
-          ${heroMedia}
-        </div>
-        <figcaption>${project.title} / archive sequence</figcaption>
-      </figure>
-
-      <section class="project-meta-strip">
-        <div class="project-fact-row">
-          <span>Year</span>
-          <span>${project.year}</span>
-        </div>
-        <div class="project-fact-row">
-          <span>Type</span>
-          <span>${project.type}</span>
-        </div>
-      </section>
-
-      ${galleryMarkup ? `<section class="project-gallery">${galleryMarkup}</section>` : ""}
+      ${showCover ? plate(cover, 0) : ""}
+      ${isClay ? `<section class="clay-intro">
+        <h3>From hand coiling to robotic extrusion</h3>
+        <p>We began by coiling clay by hand and drawing with a continuous strand. The speed of the hand and the spacing between passes changed the texture of the surface.</p>
+        <p>For the robotic trials, we fitted an ABB IRB 140 arm with a screw-driven clay extruder. We varied the spacing of the first layer, built up successive layers and introduced a spiral into the toolpath to explore vertical, non-planar printing.</p>
+        <p>Introduction to Robotics Fabrication · Group 2 · Master in Advanced Architecture, 2024–25</p>
+        <p>Faculty: Ricardo Mayor, Sheikh Rizvi Riaz, Prottay Roy Chowdhury and Thipnatcha Trivatevorakul</p>
+      </section>` : ""}
+      <div class="portfolio-plates${isClay ? " paired-plates" : ""}">
+        ${images.map((src,index)=>plate(src,index+1)).join("")}
+      </div>
     </article>
   `;
-
-  modalContent.querySelectorAll("img").forEach((image) => {
-    image.addEventListener("error", () => {
-      const wrapper = image.parentElement;
-      if (!wrapper) return;
-      wrapper.innerHTML = projectPlaceholderMarkup(projectIndex < 0 ? 0 : projectIndex);
-    });
-  });
 }
 
 function openOverlay(panel) {
